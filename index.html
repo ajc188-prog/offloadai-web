@@ -2,8 +2,8 @@
 // ==========================================
 // File: index.html
 // Project: OffloadAI
-// Version: 6.2.0
-// Description: Production-ready Apple-like Single-Page HTML with full 4-Language localization (简|粵|繁|EN) for all copy, nodes, and iPhone screenshots (with automatic fallback to base filenames). Includes True Liquid Glass Folder Cards, Dual-Rail Neon Tension Lines, AABB Auto-Fit Camera, Real Metadata-Verified Jul & Sep Galaxy Trees, Apple-compliant copy, and Loops.so integration.
+// Version: 6.3.0
+// Description: Production-ready Apple-like Single-Page HTML with full 4-Language localization (简|粵|繁|EN) for all copy, nodes, and iPhone screenshots (with automatic fallback to base filenames). Updated for v1.0 App Store Review status, pre-staged App Store badge toggle, True Liquid Glass Folder Cards, Dual-Rail Neon Tension Lines, AABB Auto-Fit Camera, Real Metadata-Verified Jul & Sep Galaxy Trees, Apple-compliant copy, and Loops.so integration.
 // Created by Anthony on 17/8/2026.
 // ==========================================
 -->
@@ -447,15 +447,36 @@
                 </p>
             </div>
             
-            <!-- 5. Waitlist / Loops.so Form Section -->
+            <!-- 5. App Store Pre-Staged CTA + Loops.so Launch Notification Section -->
             <div class="max-w-2xl mx-auto text-center z-10 w-full px-2">
-                <p id="i18n-cta-hint" class="text-xs sm:text-sm md:text-base text-gray-500 dark:text-gray-400 mb-5 font-medium tracking-wide">
-                Finalizing for iOS. Join the waitlist for early TestFlight access.
-                </p>
                 
                 <!-- ==========================================================
-                🚀 ANTHONY 請注意：下方 action="" 即為你的 Loops.so 表單連結
+                🚀 ANTHONY 上架切換開關：
+                收到 Apple 過審通知 (Ready for Sale) 後，移除下方 div 的 "hidden" class，
+                並將 href="https://apps.apple.com/app/idYOUR_APP_ID" 換成正式連結即可！
                 ========================================================== -->
+                <div id="appstore-launch-cta" class="hidden mb-6 flex flex-col items-center">
+                    <a
+                        href="https://apps.apple.com/app/idYOUR_APP_ID"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="inline-flex items-center gap-3 px-7 py-3.5 rounded-2xl bg-black dark:bg-white text-white dark:text-black border border-black/15 dark:border-white/20 shadow-[0_12px_30px_-5px_rgba(0,0,0,0.3)] dark:shadow-[0_0_30px_rgba(255,255,255,0.28)] hover:scale-[1.03] active:scale-95 transition-all duration-200"
+                        >
+                        <svg class="w-7 h-7 fill-current" viewBox="0 0 384 512" aria-hidden="true">
+                            <path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/>
+                        </svg>
+                        <div class="text-left leading-tight">
+                            <div id="i18n-appstore-sub" class="text-[10px] font-medium opacity-80">Download on the</div>
+                            <div class="text-lg font-semibold tracking-tight">App Store</div>
+                        </div>
+                    </a>
+                </div>
+                
+                <p id="i18n-cta-hint" class="text-xs sm:text-sm md:text-base text-gray-500 dark:text-gray-400 mb-5 font-medium tracking-wide">
+                OffloadAI v1.0 is now in App Store review. Get notified the second it goes live—or request early TestFlight access.
+                </p>
+                
+                <!-- Loops.so Form (Keep userGroup=TestFlight_Waitlist for existing automation compatibility) -->
                 <form
                     id="waitlist-form"
                     action="https://app.loops.so/api/newsletter-form/cmsobrbw100mu0j23awiezkrv"
@@ -475,14 +496,17 @@
                             id="waitlist-submit"
                             class="px-8 py-4 bg-black dark:bg-white text-white dark:text-black font-semibold text-sm sm:text-base rounded-full hover:scale-[1.03] active:scale-95 transition-all duration-200 shadow-[0_10px_25px_-5px_rgba(0,0,0,0.3)] dark:shadow-[0_0_25px_rgba(255,255,255,0.25)] whitespace-nowrap"
                             >
-                            Get Early Access
+                            Notify Me at Launch
                         </button>
                 </form>
                 <p id="waitlist-feedback" class="text-xs font-medium text-emerald-500 mt-3 hidden">
-                🎉 You're on the list! We'll send your TestFlight invite soon.
+                🎉 You're on the list! We'll notify you the second v1.0 goes live.
                 </p>
                 <p id="i18n-beta-note" class="text-[11px] text-gray-400 dark:text-gray-500 mt-2.5 tracking-wide">
-                Limited to first 100 beta testers • Built for iOS 26 &amp; Apple Intelligence
+                Free to explore • 100% On-Device • Works on all iOS 26 iPhones (Enhanced with Apple Intelligence)
+                </p>
+                <p id="i18n-compat-note" class="text-[10.5px] text-gray-400/90 dark:text-gray-500/90 mt-1.5 leading-relaxed max-w-xl mx-auto">
+                Core spatiotemporal clustering &amp; lossless drive export work on all iOS 26+ iPhones. On-device 3B natural-language understanding &amp; travel journals require an Apple Intelligence-enabled device.
                 </p>
             </div>
             
@@ -517,13 +541,15 @@
                         btnMay: "🗼 May '24 (2,872 photos)",
                         btnJul: "🏰 Jul '24 (1,395 photos)",
                         btnSep: "⛵ Sep '24 (2,492 photos)",
-                        ctaHint: "Finalizing for iOS. Join the waitlist for early TestFlight access.",
+                        appStoreSub: "Download on the",
+                        ctaHint: "OffloadAI v1.0 is now in App Store review. Get notified the second it goes live—or request early TestFlight access.",
                         emailPlaceholder: "name@icloud.com",
-                        ctaBtn: "Get Early Access",
+                        ctaBtn: "Notify Me at Launch",
                         ctaJoining: "Joining...",
-                        ctaJoined: "Joined ✅",
-                        ctaFeedback: "🎉 You're on the list! We'll send your TestFlight invite soon.",
-                        betaNote: "Limited to first 100 beta testers • Built for iOS 26 & Apple Intelligence",
+                        ctaJoined: "Subscribed ✅",
+                        ctaFeedback: "🎉 You're on the list! We'll notify you the second v1.0 goes live.",
+                        betaNote: "Free to explore • 100% On-Device • Works on all iOS 26 iPhones (Enhanced with Apple Intelligence)",
+                        compatNote: "Core spatiotemporal clustering & lossless drive export work on all iOS 26+ iPhones. On-device 3B natural-language understanding & travel journals require an Apple Intelligence-enabled device.",
                         footerLeft: "© 2026 OffloadAI. Built by an indie developer. 100% On-Device. Zero Cloud.",
                         footerPrivacy: "Privacy Policy",
                         footerSupport: "Support",
@@ -538,13 +564,15 @@
                         btnMay: "🗼 24年5月 (2,872 張相片)",
                         btnJul: "🏰 24年7月 (1,395 張相片)",
                         btnSep: "⛵ 24年9月 (2,492 張相片)",
-                        ctaHint: "iOS 正式版最後衝刺中。立即加入候補名單，搶先獲取 TestFlight 測試資格。",
+                        appStoreSub: "立即下載於",
+                        ctaHint: "OffloadAI v1.0 已提交 App Store 審核。立即留下 Email，上架第一時間通知你（或搶先取得 TestFlight 體驗）。",
                         emailPlaceholder: "name@icloud.com",
-                        ctaBtn: "搶先體驗",
+                        ctaBtn: "上架通知我",
                         ctaJoining: "提交中...",
-                        ctaJoined: "已加入 ✅",
-                        ctaFeedback: "🎉 成功加入名單！我們將盡快寄出 TestFlight 邀請。",
-                        betaNote: "首批限量 100 名測試員 • 專為 iOS 26 與 Apple Intelligence 打造",
+                        ctaJoined: "已訂閱 ✅",
+                        ctaFeedback: "🎉 成功登記！v1.0 一上架將第一時間寄信通知你。",
+                        betaNote: "免費下載體驗 • 100% 本機運算 • 支援所有升級至 iOS 26 的 iPhone（具備 Apple Intelligence 機型解鎖進階自然語言與遊記生成）",
+                        compatNote: "核心時空聚類與外接硬碟無損匯出支援所有 iOS 26+ iPhone；本機 3B 自然語言理解與動態遊記生成需具備 Apple Intelligence 之機型。",
                         footerLeft: "© 2026 OffloadAI. 由獨立開發者打造。100% 本機運算，零雲端上傳。",
                         footerPrivacy: "私隱政策",
                         footerSupport: "技術支援",
@@ -559,13 +587,15 @@
                         btnMay: "🗼 24年5月 (2,872 張相)",
                         btnJul: "🏰 24年7月 (1,395 張相)",
                         btnSep: "⛵ 24年9月 (2,492 張相)",
-                        ctaHint: "iOS 版最後衝刺中。即刻留低 Email，搶先拎 TestFlight 測試資格。",
+                        appStoreSub: "即刻下載於",
+                        ctaHint: "OffloadAI v1.0 已經提交 App Store 審核。即刻留低 Email，一上架即刻通知你（或者搶先拎 TestFlight 試玩）。",
                         emailPlaceholder: "name@icloud.com",
-                        ctaBtn: "搶先體驗",
+                        ctaBtn: "一上架通知我",
                         ctaJoining: "登記緊...",
                         ctaJoined: "搞掂 ✅",
-                        ctaFeedback: "🎉 已經幫你留咗位！TestFlight 一準備好即刻通知你。",
-                        betaNote: "首批限量 100 個測試名額 • 專為 iOS 26 同 Apple Intelligence 打造",
+                        ctaFeedback: "🎉 已經幫你登記咗！v1.0 一上架即刻通知你。",
+                        betaNote: "免費下載試玩 • 100% 本機運算 • 支援所有升到 iOS 26 嘅 iPhone（有 Apple Intelligence 嘅機型更可解鎖自然語言理解同 AI 遊記）",
+                        compatNote: "核心時空分類同外置硬碟無損過相支援所有 iOS 26+ iPhone；本機 3B 自然語言理解同 AI 遊記生成需配備 Apple Intelligence 嘅機型。",
                         footerLeft: "© 2026 OffloadAI. 由獨立開發者打造。100% 本機運算，零雲端上傳。",
                         footerPrivacy: "私隱政策",
                         footerSupport: "技術支援",
@@ -580,13 +610,15 @@
                         btnMay: "🗼 24年5月 (2,872 张照片)",
                         btnJul: "🏰 24年7月 (1,395 张照片)",
                         btnSep: "⛵ 24年9月 (2,492 张照片)",
-                        ctaHint: "iOS 正式版最后冲刺中。立即加入候补名单，抢先获取 TestFlight 测试资格。",
+                        appStoreSub: "立即下载于",
+                        ctaHint: "OffloadAI v1.0 已提交 App Store 审核。立即留下 Email，上架第一时间通知你（或抢先获取 TestFlight 体验）。",
                         emailPlaceholder: "name@icloud.com",
-                        ctaBtn: "抢先体验",
+                        ctaBtn: "上架通知我",
                         ctaJoining: "提交中...",
-                        ctaJoined: "已加入 ✅",
-                        ctaFeedback: "🎉 成功加入名单！我们将尽快寄出 TestFlight 邀请。",
-                        betaNote: "首批限量 100 名测试员 • 专为 iOS 26 与 Apple Intelligence 打造",
+                        ctaJoined: "已订阅 ✅",
+                        ctaFeedback: "🎉 成功登记！v1.0 一上架将第一时间发邮件通知你。",
+                        betaNote: "免费下载体验 • 100% 本机运算 • 支持所有升级至 iOS 26 的 iPhone（配备 Apple Intelligence 机型解锁进阶自然语言与游记生成）",
+                        compatNote: "核心时空聚类与外置硬盘无损导出支持所有 iOS 26+ iPhone；本机 3B 自然语言理解与动态游记生成需配备 Apple Intelligence 的机型。",
                         footerLeft: "© 2026 OffloadAI. 由独立开发者打造。100% 本机运算，零云端上传。",
                         footerPrivacy: "隐私政策",
                         footerSupport: "技术支持",
@@ -641,11 +673,15 @@
                     document.getElementById('btn-cluster-may').textContent = copy.btnMay;
                     document.getElementById('btn-cluster-jul').textContent = copy.btnJul;
                     document.getElementById('btn-cluster-sep').textContent = copy.btnSep;
+                    const appStoreSubEl = document.getElementById('i18n-appstore-sub');
+                    if (appStoreSubEl) appStoreSubEl.textContent = copy.appStoreSub;
                     document.getElementById('i18n-cta-hint').textContent = copy.ctaHint;
                     document.getElementById('i18n-email-input').placeholder = copy.emailPlaceholder;
                     document.getElementById('waitlist-submit').textContent = isFormSubmitted ? copy.ctaJoined : copy.ctaBtn;
                     document.getElementById('waitlist-feedback').textContent = copy.ctaFeedback;
                     document.getElementById('i18n-beta-note').textContent = copy.betaNote;
+                    const compatNoteEl = document.getElementById('i18n-compat-note');
+                    if (compatNoteEl && copy.compatNote) compatNoteEl.textContent = copy.compatNote;
                     document.getElementById('i18n-footer-left').textContent = copy.footerLeft;
                     document.getElementById('i18n-footer-privacy').textContent = copy.footerPrivacy;
                     document.getElementById('i18n-footer-support').textContent = copy.footerSupport;
@@ -696,43 +732,43 @@
                                          { id: 'n0', lv: 1, a: 0, d: 0, pal: 'gold', cnt: '3,602', t: { en: 'Feb 2024 👑', tc: '2024年2月 👑', yue: '2024年2月 👑', sc: '2024年2月 👑' } },
                                          
                                          // Branch 1: Taiwan (2,436)
-                                         { id: 'tw', p: 'n0', lv: 2, a: -90, d: 165, pal: 'pink', cnt: '2,436', t: { en: 'Taiwan', tc: '臺灣', yue: '臺灣', sc: '台湾' } },
-                                         { id: 'tpe', p: 'tw', lv: 3, a: -135, d: 175, pal: 'pink', cnt: '1,293', t: { en: 'Taipei City', tc: '臺北市', yue: '臺北市', sc: '台北市' } },
-                                         { id: 'ila', p: 'tw', lv: 3, a: -45, d: 175, pal: 'green', cnt: '1,098', t: { en: 'Yilan County', tc: '宜蘭縣', yue: '宜蘭縣', sc: '宜兰县' } },
+                                         { id: 'tw',  p: 'n0',  lv: 2, a: -90,  d: 165, pal: 'pink',  cnt: '2,436', t: { en: 'Taiwan', tc: '臺灣', yue: '臺灣', sc: '台湾' } },
+                                         { id: 'tpe', p: 'tw',  lv: 3, a: -135, d: 175, pal: 'pink',  cnt: '1,293', t: { en: 'Taipei City', tc: '臺北市', yue: '臺北市', sc: '台北市' } },
+                                         { id: 'ila', p: 'tw',  lv: 3, a: -45,  d: 175, pal: 'green', cnt: '1,098', t: { en: 'Yilan County', tc: '宜蘭縣', yue: '宜蘭縣', sc: '宜兰县' } },
                                          
                                          // Taipei L4 -> L5 -> L6 -> L7
                                          { id: 'f23', p: 'tpe', lv: 4, a: -162, d: 170, pal: 'pink', cnt: '709', t: { en: 'Feb 23', tc: '2月23日', yue: '2月23日', sc: '2月23日' } },
                                          { id: 'f22', p: 'tpe', lv: 4, a: -108, d: 165, pal: 'pink', cnt: '354', t: { en: 'Feb 22', tc: '2月22日', yue: '2月22日', sc: '2月22日' } },
                                          { id: 'hut', p: 'f23', lv: 5, a: -178, d: 170, pal: 'pink', cnt: '257', t: { en: 'Hutian (Noon)', tc: '湖田里 (中午)', yue: '湖田里 (晏晝)', sc: '湖田里 (中午)' } },
                                          { id: 'hsh', p: 'f23', lv: 5, a: -138, d: 170, pal: 'pink', cnt: '145', t: { en: 'Hushan Village', tc: '湖山里', yue: '湖山里 (下晝)', sc: '湖山里' } },
-                                         { id: 'yul', p: 'hut', lv: 6, a: -195, d: 175, pal: 'pink', cnt: '71', t: { en: 'Yulong Pavilion (14:43 P2)', tc: '玉瀧谷涼亭 (14:43 P2)', yue: '玉瀧谷涼亭 (14:43 P2)', sc: '玉泷谷凉亭 (14:43 P2)' } },
-                                         { id: 'din', p: 'hut', lv: 6, a: -160, d: 175, pal: 'pink', cnt: '65', t: { en: 'Dinosaur Rock (11:38 P2)', tc: '恐龍石 (11:38 P2)', yue: '恐龍石 (11:38 P2)', sc: '恐龙石 (11:38 P2)' } },
+                                         { id: 'yul', p: 'hut', lv: 6, a: -195, d: 175, pal: 'pink', cnt: '71',  t: { en: 'Yulong Pavilion (14:43 P2)', tc: '玉瀧谷涼亭 (14:43 P2)', yue: '玉瀧谷涼亭 (14:43 P2)', sc: '玉泷谷凉亭 (14:43 P2)' } },
+                                         { id: 'din', p: 'hut', lv: 6, a: -160, d: 175, pal: 'pink', cnt: '65',  t: { en: 'Dinosaur Rock (11:38 P2)', tc: '恐龍石 (11:38 P2)', yue: '恐龍石 (11:38 P2)', sc: '恐龙石 (11:38 P2)' } },
                                          { id: 'ljx', p: 'hsh', lv: 6, a: -130, d: 175, pal: 'pink', cnt: '111', t: { en: 'Li Jianxing (16:16 P1)', tc: '李建興紀念碑 (16:16 P1)', yue: '李建興紀念碑 (16:16 P1)', sc: '李建兴纪念碑 (16:16 P1)' } },
                                          { id: 'ljx_p', p: 'ljx', lv: 7, a: -130, d: 145, pal: 'pink', cnt: '62', t: { en: 'Portraits', tc: '人像', yue: '人像', sc: '人像' } },
-                                         { id: 'bsh', p: 'f22', lv: 5, a: -98, d: 165, pal: 'pink', cnt: '145', t: { en: 'Bishan Temple (10:13 P1)', tc: '碧山巖 (10:13 P1)', yue: '內湖碧山巖 (10:13 P1)', sc: '碧山岩 (10:13 P1)' } },
+                                         { id: 'bsh', p: 'f22', lv: 5, a: -98,  d: 165, pal: 'pink', cnt: '145', t: { en: 'Bishan Temple (10:13 P1)', tc: '碧山巖 (10:13 P1)', yue: '內湖碧山巖 (10:13 P1)', sc: '碧山岩 (10:13 P1)' } },
                                          
                                          // Yilan L4 -> L5 -> L6 -> L7
                                          { id: 'f21', p: 'ila', lv: 4, a: -64, d: 170, pal: 'green', cnt: '595', t: { en: 'Feb 21', tc: '2月21日', yue: '2月21日', sc: '2月21日' } },
                                          { id: 'f20', p: 'ila', lv: 4, a: -20, d: 165, pal: 'green', cnt: '306', t: { en: 'Feb 20', tc: '2月20日', yue: '2月20日', sc: '2月20日' } },
                                          { id: 'tpg', p: 'f21', lv: 5, a: -68, d: 170, pal: 'green', cnt: '438', t: { en: 'Taiping (Noon)', tc: '太平村 (中午)', yue: '太平山 (正午)', sc: '太平村 (中午)' } },
                                          { id: 'jq1', p: 'tpg', lv: 6, a: -86, d: 175, pal: 'green', cnt: '191', t: { en: 'Jianqing Trail (11:22 P1)', tc: '見晴懷古步道 (11:22 P1)', yue: '見晴懷古步道 (11:22 P1)', sc: '见晴怀古步道 (11:22 P1)' } },
-                                         { id: 'mx1', p: 'tpg', lv: 6, a: -50, d: 175, pal: 'green', cnt: '75', t: { en: 'Maoxing Trail (13:38 P1)', tc: '茂興懷舊步道 (13:38 P1)', yue: '茂興懷舊步道 (13:38 P1)', sc: '茂兴怀旧步道 (13:38 P1)' } },
-                                         { id: 'jq_v', p: 'jq1', lv: 7, a: -86, d: 145, pal: 'green', cnt: '9', t: { en: 'Videos', tc: '影片', yue: '影片', sc: '视频' } },
+                                         { id: 'mx1', p: 'tpg', lv: 6, a: -50, d: 175, pal: 'green', cnt: '75',  t: { en: 'Maoxing Trail (13:38 P1)', tc: '茂興懷舊步道 (13:38 P1)', yue: '茂興懷舊步道 (13:38 P1)', sc: '茂兴怀旧步道 (13:38 P1)' } },
+                                         { id: 'jq_v', p: 'jq1', lv: 7, a: -86, d: 145, pal: 'green', cnt: '9',  t: { en: 'Videos', tc: '影片', yue: '影片', sc: '视频' } },
                                          { id: 'erc', p: 'f20', lv: 5, a: -15, d: 165, pal: 'green', cnt: '132', t: { en: 'Quezishan Trail', tc: '鵲子山露營區', yue: '礁溪跑馬古道/鵲子山', sc: '鹊子山露营区' } },
                                          
                                          // Branch 2: United States (837)
-                                         { id: 'usa', p: 'n0', lv: 2, a: 28, d: 175, pal: 'blue', cnt: '837', t: { en: 'United States', tc: '美國', yue: '美國', sc: '美国' } },
-                                         { id: 'fla', p: 'usa', lv: 3, a: 8, d: 170, pal: 'blue', cnt: '489', t: { en: 'Florida • Miami', tc: '佛羅里達州', yue: '佛羅里達 • 邁阿密', sc: '佛罗里达州' } },
+                                         { id: 'usa', p: 'n0',  lv: 2, a: 28, d: 175, pal: 'blue', cnt: '837', t: { en: 'United States', tc: '美國', yue: '美國', sc: '美国' } },
+                                         { id: 'fla', p: 'usa', lv: 3, a: 8,  d: 170, pal: 'blue', cnt: '489', t: { en: 'Florida • Miami', tc: '佛羅里達州', yue: '佛羅里達 • 邁阿密', sc: '佛罗里达州' } },
                                          { id: 'cal', p: 'usa', lv: 3, a: 52, d: 170, pal: 'cyan', cnt: '264', t: { en: 'California • LA', tc: '加利福尼亞州', yue: '加州 • 洛杉磯', sc: '加利福尼亚州' } },
-                                         { id: 'f15', p: 'fla', lv: 4, a: 4, d: 165, pal: 'blue', cnt: '295', t: { en: 'Feb 15 • Miami', tc: '2月15日 • 邁阿密', yue: '2月15日 • 邁阿密海灘', sc: '2月15日 • 迈阿密' } },
-                                         { id: 'bal', p: 'f15', lv: 6, a: 2, d: 165, pal: 'blue', cnt: '148', t: { en: 'Bal Harbor Beach', tc: '巴爾港海灘', yue: 'Bal Harbor 沙灘', sc: '巴尔港海滩' } },
+                                         { id: 'f15', p: 'fla', lv: 4, a: 4,  d: 165, pal: 'blue', cnt: '295', t: { en: 'Feb 15 • Miami', tc: '2月15日 • 邁阿密', yue: '2月15日 • 邁阿密海灘', sc: '2月15日 • 迈阿密' } },
+                                         { id: 'bal', p: 'f15', lv: 6, a: 2,  d: 165, pal: 'blue', cnt: '148', t: { en: 'Bal Harbor Beach', tc: '巴爾港海灘', yue: 'Bal Harbor 沙灘', sc: '巴尔港海滩' } },
                                          { id: 'f12', p: 'cal', lv: 4, a: 55, d: 165, pal: 'cyan', cnt: '217', t: { en: 'Feb 12 • Marina Del Rey', tc: '2月12日 • 漁人村', yue: '2月12日 • 洛杉磯碼頭', sc: '2月12日 • 渔人村' } },
                                          
                                          // Branch 3: Hong Kong (Privacy-Safe: "Home" only) & Lianhe Subdistrict -> Hotel Nikko
-                                         { id: 'hkg', p: 'n0', lv: 2, a: 135, d: 170, pal: 'purple', cnt: '100', t: { en: 'Hong Kong', tc: '香港', yue: '香港', sc: '香港' } },
-                                         { id: 'hom', p: 'hkg', lv: 5, a: 135, d: 160, pal: 'purple', cnt: '65', t: { en: 'Home', tc: '屋企', yue: '屋企', sc: '家' } },
+                                         { id: 'hkg', p: 'n0',  lv: 2, a: 135, d: 170, pal: 'purple', cnt: '100', t: { en: 'Hong Kong', tc: '香港', yue: '香港', sc: '香港' } },
+                                         { id: 'hom', p: 'hkg', lv: 5, a: 135, d: 160, pal: 'purple', cnt: '65',  t: { en: 'Home', tc: '屋企', yue: '屋企', sc: '家' } },
                                          
-                                         { id: 'lnh', p: 'n0', lv: 5, a: 195, d: 185, pal: 'pink', cnt: '52', t: { en: 'Lianhe Subdistrict', tc: '聯和街道', yue: '聯和街道', sc: '联和街道' } },
+                                         { id: 'lnh', p: 'n0',  lv: 5, a: 195, d: 185, pal: 'pink', cnt: '52', t: { en: 'Lianhe Subdistrict', tc: '聯和街道', yue: '聯和街道', sc: '联和街道' } },
                                          { id: 'nk1', p: 'lnh', lv: 6, a: 158, d: 190, pal: 'pink', cnt: '6',  t: { en: 'Hotel Nikko (17:19 P1)', tc: '廣州日航酒店 (17:19 P1)', yue: '廣州日航酒店 (17:19 P1)', sc: '广州日航酒店 (17:19 P1)' } },
                                          { id: 'nk2', p: 'lnh', lv: 6, a: 195, d: 190, pal: 'pink', cnt: '40', t: { en: 'Hotel Nikko (17:55 P2)', tc: '廣州日航酒店 (17:55 P2)', yue: '廣州日航酒店 (17:55 P2)', sc: '广州日航酒店 (17:55 P2)' } },
                                          { id: 'nk3', p: 'lnh', lv: 6, a: 232, d: 190, pal: 'pink', cnt: '6',  t: { en: 'Hotel Nikko (20:24 P3)', tc: '廣州日航酒店 (20:24 P3)', yue: '廣州日航酒店 (20:24 P3)', sc: '广州日航酒店 (20:24 P3)' } },
@@ -740,31 +776,31 @@
                                          ]),
                                          
                                          may: buildTreeNodes([
-                                                              { id: 'n0', lv: 1, a: 0, d: 0, pal: 'cyan', cnt: '2,872', t: { en: 'May 2024', tc: '2024年5月', yue: '2024年5月', sc: '2024年5月' } },
-                                                              { id: 'jpn', p: 'n0', lv: 2, a: -90, d: 165, pal: 'pink', cnt: '2,632', t: { en: 'Japan', tc: '日本', yue: '日本', sc: '日本' } },
-                                                              { id: 'tky', p: 'jpn', lv: 3, a: -120, d: 170, pal: 'pink', cnt: '2,358', t: { en: 'Tokyo Metropolis', tc: '東京都', yue: '東京都', sc: '东京都' } },
-                                                              { id: 'chb', p: 'jpn', lv: 3, a: -42, d: 175, pal: 'purple', cnt: '261', t: { en: 'Chiba Prefecture', tc: '日本千葉縣', yue: '千葉縣 • 成田', sc: '日本千叶县' } },
+                                                              { id: 'n0',  lv: 1, a: 0,    d: 0,   pal: 'cyan',   cnt: '2,872', t: { en: 'May 2024', tc: '2024年5月', yue: '2024年5月', sc: '2024年5月' } },
+                                                              { id: 'jpn', p: 'n0',  lv: 2, a: -90,  d: 165, pal: 'pink',   cnt: '2,632', t: { en: 'Japan', tc: '日本', yue: '日本', sc: '日本' } },
+                                                              { id: 'tky', p: 'jpn', lv: 3, a: -120, d: 170, pal: 'pink',   cnt: '2,358', t: { en: 'Tokyo Metropolis', tc: '東京都', yue: '東京都', sc: '东京都' } },
+                                                              { id: 'chb', p: 'jpn', lv: 3, a: -42,  d: 175, pal: 'purple', cnt: '261',   t: { en: 'Chiba Prefecture', tc: '日本千葉縣', yue: '千葉縣 • 成田', sc: '日本千叶县' } },
                                                               
-                                                              { id: 'm05', p: 'tky', lv: 4, a: -165, d: 175, pal: 'pink', cnt: '718', t: { en: 'May 5', tc: '5月5日', yue: '5月5日', sc: '5月5日' } },
+                                                              { id: 'm05', p: 'tky', lv: 4, a: -165, d: 175, pal: 'pink',   cnt: '718', t: { en: 'May 5', tc: '5月5日', yue: '5月5日', sc: '5月5日' } },
                                                               { id: 'm02', p: 'tky', lv: 4, a: -120, d: 175, pal: 'orange', cnt: '512', t: { en: 'May 2', tc: '5月2日', yue: '5月2日', sc: '5月2日' } },
-                                                              { id: 'm03', p: 'tky', lv: 4, a: -78, d: 175, pal: 'green', cnt: '276', t: { en: 'May 3', tc: '5月3日', yue: '5月3日', sc: '5月3日' } },
-                                                              { id: 'm04', p: 'tky', lv: 4, a: 162, d: 180, pal: 'blue', cnt: '258', t: { en: 'May 4', tc: '5月4日', yue: '5月4日', sc: '5月4日' } },
-                                                              { id: 'm07', p: 'tky', lv: 4, a: 122, d: 180, pal: 'gold', cnt: '211', t: { en: 'May 7', tc: '5月7日', yue: '5月7日', sc: '5月7日' } },
+                                                              { id: 'm03', p: 'tky', lv: 4, a: -78,  d: 175, pal: 'green',  cnt: '276', t: { en: 'May 3', tc: '5月3日', yue: '5月3日', sc: '5月3日' } },
+                                                              { id: 'm04', p: 'tky', lv: 4, a: 162,  d: 180, pal: 'blue',   cnt: '258', t: { en: 'May 4', tc: '5月4日', yue: '5月4日', sc: '5月4日' } },
+                                                              { id: 'm07', p: 'tky', lv: 4, a: 122,  d: 180, pal: 'gold',   cnt: '211', t: { en: 'May 7', tc: '5月7日', yue: '5月7日', sc: '5月7日' } },
                                                               
-                                                              { id: 'kot', p: 'm05', lv: 5, a: -175, d: 175, pal: 'pink', cnt: '547', t: { en: 'Koto (Morning)', tc: '江東區 (上午)', yue: '江東區 (朝早)', sc: '江东区 (上午)' } },
-                                                              { id: 'tl1', p: 'kot', lv: 6, a: -215, d: 195, pal: 'pink', cnt: '12',  t: { en: 'teamLab (08:57 P1)', tc: 'teamLab (08:57 P1)', yue: 'teamLab (08:57 P1)', sc: 'teamLab (08:57 P1)' } },
-                                                              { id: 'tl2', p: 'kot', lv: 6, a: -177, d: 195, pal: 'pink', cnt: '196', t: { en: 'teamLab (09:27 P2)', tc: 'teamLab (09:27 P2)', yue: 'teamLab (09:27 P2)', sc: 'teamLab (09:27 P2)' } },
-                                                              { id: 'tl3', p: 'kot', lv: 6, a: -139, d: 195, pal: 'pink', cnt: '339', t: { en: 'teamLab (10:06 P3)', tc: 'teamLab (10:06 P3)', yue: 'teamLab (10:06 P3)', sc: 'teamLab (10:06 P3)' } },
-                                                              { id: 'tl_p', p: 'tl3', lv: 7, a: -152, d: 155, pal: 'pink', cnt: '33', t: { en: 'Portraits', tc: '人像', yue: '人像', sc: '人像' } },
-                                                              { id: 'tl_v', p: 'tl3', lv: 7, a: -124, d: 155, pal: 'pink', cnt: '6',  t: { en: 'Videos', tc: '影片', yue: '影片', sc: '视频' } },
+                                                              { id: 'kot',  p: 'm05', lv: 5, a: -175, d: 175, pal: 'pink', cnt: '547', t: { en: 'Koto (Morning)', tc: '江東區 (上午)', yue: '江東區 (朝早)', sc: '江东区 (上午)' } },
+                                                              { id: 'tl1',  p: 'kot', lv: 6, a: -215, d: 195, pal: 'pink', cnt: '12',  t: { en: 'teamLab (08:57 P1)', tc: 'teamLab (08:57 P1)', yue: 'teamLab (08:57 P1)', sc: 'teamLab (08:57 P1)' } },
+                                                              { id: 'tl2',  p: 'kot', lv: 6, a: -177, d: 195, pal: 'pink', cnt: '196', t: { en: 'teamLab (09:27 P2)', tc: 'teamLab (09:27 P2)', yue: 'teamLab (09:27 P2)', sc: 'teamLab (09:27 P2)' } },
+                                                              { id: 'tl3',  p: 'kot', lv: 6, a: -139, d: 195, pal: 'pink', cnt: '339', t: { en: 'teamLab (10:06 P3)', tc: 'teamLab (10:06 P3)', yue: 'teamLab (10:06 P3)', sc: 'teamLab (10:06 P3)' } },
+                                                              { id: 'tl_p', p: 'tl3', lv: 7, a: -152, d: 155, pal: 'pink', cnt: '33',  t: { en: 'Portraits', tc: '人像', yue: '人像', sc: '人像' } },
+                                                              { id: 'tl_v', p: 'tl3', lv: 7, a: -124, d: 155, pal: 'pink', cnt: '6',   t: { en: 'Videos', tc: '影片', yue: '影片', sc: '视频' } },
                                                               
                                                               { id: 'ner', p: 'm02', lv: 5, a: -116, d: 170, pal: 'orange', cnt: '444', t: { en: 'Nerima (12:01 P7)', tc: '練馬區 (12:01 P7)', yue: '練馬區 (12:01 P7)', sc: '练马区 (12:01 P7)' } },
-                                                              { id: 'tai', p: 'm03', lv: 5, a: -76, d: 170, pal: 'green', cnt: '152', t: { en: 'Senso-ji (12:09 P3)', tc: '淺草仁王尊像 (12:09 P3)', yue: '淺草仁王尊像 (12:09 P3)', sc: '浅草仁王尊像 (12:09 P3)' } },
-                                                              { id: 'min', p: 'm04', lv: 5, a: 162, d: 170, pal: 'blue', cnt: '138', t: { en: 'Shiba Park (15:25 P1)', tc: '芝公園時計台 (15:25 P1)', yue: '芝公園時計台 (15:25 P1)', sc: '芝公园时计台 (15:25 P1)' } },
-                                                              { id: 'oda', p: 'm07', lv: 6, a: 122, d: 170, pal: 'gold', cnt: '141', t: { en: 'Aqua City (11:46 P2)', tc: '台場 Aqua City (11:46 P2)', yue: '台場 Aqua City (11:46 P2)', sc: '台场 Aqua City (11:46 P2)' } },
+                                                              { id: 'tai', p: 'm03', lv: 5, a: -76,  d: 170, pal: 'green',  cnt: '152', t: { en: 'Senso-ji (12:09 P3)', tc: '淺草仁王尊像 (12:09 P3)', yue: '淺草仁王尊像 (12:09 P3)', sc: '浅草仁王尊像 (12:09 P3)' } },
+                                                              { id: 'min', p: 'm04', lv: 5, a: 162,  d: 170, pal: 'blue',   cnt: '138', t: { en: 'Shiba Park (15:25 P1)', tc: '芝公園時計台 (15:25 P1)', yue: '芝公園時計台 (15:25 P1)', sc: '芝公园时计台 (15:25 P1)' } },
+                                                              { id: 'oda', p: 'm07', lv: 6, a: 122,  d: 170, pal: 'gold',   cnt: '141', t: { en: 'Aqua City (11:46 P2)', tc: '台場 Aqua City (11:46 P2)', yue: '台場 Aqua City (11:46 P2)', sc: '台场 Aqua City (11:46 P2)' } },
                                                               
                                                               { id: 'nrt', p: 'chb', lv: 5, a: -35, d: 170, pal: 'purple', cnt: '208', t: { en: 'Narita Park (12:35 P1)', tc: '成田公園 (12:35 P1)', yue: '成田公園 (12:35 P1)', sc: '成田公园 (12:35 P1)' } },
-                                                              { id: 'hkg', p: 'n0', lv: 2, a: 45, d: 175, pal: 'green', cnt: '134', t: { en: 'Hong Kong • Home', tc: '香港 • 屋企', yue: '香港 • 屋企', sc: '香港 • 家' } }
+                                                              { id: 'hkg', p: 'n0',  lv: 2, a: 45,  d: 175, pal: 'green',  cnt: '134', t: { en: 'Hong Kong • Home', tc: '香港 • 屋企', yue: '香港 • 屋企', sc: '香港 • 家' } }
                                                               ]),
                                                               
                                                               // Real Metadata-Verified Jul 2024 Tree (Walt Disney World 742 + HK Coliseum 248)
@@ -772,22 +808,22 @@
                                                                                    { id: 'n0', lv: 1, a: 0, d: 0, pal: 'purple', cnt: '1,395', t: { en: 'Jul 2024', tc: '2024年7月', yue: '2024年7月', sc: '2024年7月' } },
                                                                                    
                                                                                    // Branch 1: USA -> Florida -> Jul 20 Walt Disney World (742)
-                                                                                   { id: 'usa', p: 'n0', lv: 2, a: -135, d: 165, pal: 'blue', cnt: '994', t: { en: 'United States', tc: '美國', yue: '美國', sc: '美国' } },
-                                                                                   { id: 'fl', p: 'usa', lv: 3, a: -135, d: 165, pal: 'blue', cnt: '966', t: { en: 'Florida • Orlando', tc: '佛羅里達州 • 奧蘭多', yue: '佛羅里達州 • 奧蘭多', sc: '佛罗里达州 • 奥兰多' } },
-                                                                                   { id: 'j20', p: 'fl', lv: 4, a: -135, d: 170, pal: 'cyan', cnt: '742', t: { en: 'Jul 20 • Walt Disney World', tc: '7月20日 • 華德迪士尼世界', yue: '7月20日 • 華德迪士尼世界', sc: '7月20日 • 华特迪士尼世界' } },
+                                                                                   { id: 'usa', p: 'n0',  lv: 2, a: -135, d: 165, pal: 'blue', cnt: '994', t: { en: 'United States', tc: '美國', yue: '美國', sc: '美国' } },
+                                                                                   { id: 'fl',  p: 'usa', lv: 3, a: -135, d: 165, pal: 'blue', cnt: '966', t: { en: 'Florida • Orlando', tc: '佛羅里達州 • 奧蘭多', yue: '佛羅里達州 • 奧蘭多', sc: '佛罗里达州 • 奥兰多' } },
+                                                                                   { id: 'j20', p: 'fl',  lv: 4, a: -135, d: 170, pal: 'cyan', cnt: '742', t: { en: 'Jul 20 • Walt Disney World', tc: '7月20日 • 華德迪士尼世界', yue: '7月20日 • 華德迪士尼世界', sc: '7月20日 • 华特迪士尼世界' } },
                                                                                    
                                                                                    // L5 Parks & Time Slots (4 Real Core Partitions - Widened Sector Angles)
-                                                                                   { id: 'hsm', p: 'j20', lv: 5, a: -212, d: 205, pal: 'cyan', cnt: '169', t: { en: 'Hollywood Studios (Morning)', tc: '迪士尼好萊塢影城 (上午)', yue: '迪士尼好萊塢影城 (朝早)', sc: '迪士尼好莱坞影城 (上午)' } },
-                                                                                   { id: 'hsn', p: 'j20', lv: 5, a: -162, d: 225, pal: 'blue', cnt: '141', t: { en: 'Hollywood Studios (Noon)', tc: '迪士尼好萊塢影城 (正午)', yue: '迪士尼好萊塢影城 (正午)', sc: '迪士尼好莱坞影城 (正午)' } },
-                                                                                   { id: 'mka', p: 'j20', lv: 5, a: -112, d: 215, pal: 'gold', cnt: '168', t: { en: 'Magic Kingdom (Afternoon)', tc: '神奇王國 (下午)', yue: 'Magic Kingdom (晏晝)', sc: '神奇王国 (下午)' } },
+                                                                                   { id: 'hsm', p: 'j20', lv: 5, a: -212, d: 205, pal: 'cyan',   cnt: '169', t: { en: 'Hollywood Studios (Morning)', tc: '迪士尼好萊塢影城 (上午)', yue: '迪士尼好萊塢影城 (朝早)', sc: '迪士尼好莱坞影城 (上午)' } },
+                                                                                   { id: 'hsn', p: 'j20', lv: 5, a: -162, d: 225, pal: 'blue',   cnt: '141', t: { en: 'Hollywood Studios (Noon)', tc: '迪士尼好萊塢影城 (正午)', yue: '迪士尼好萊塢影城 (正午)', sc: '迪士尼好莱坞影城 (正午)' } },
+                                                                                   { id: 'mka', p: 'j20', lv: 5, a: -112, d: 215, pal: 'gold',   cnt: '168', t: { en: 'Magic Kingdom (Afternoon)', tc: '神奇王國 (下午)', yue: 'Magic Kingdom (晏晝)', sc: '神奇王国 (下午)' } },
                                                                                    { id: 'mkd', p: 'j20', lv: 5, a: -62,  d: 205, pal: 'purple', cnt: '257', t: { en: 'Magic Kingdom (Dusk & Night)', tc: '神奇王國 (黃昏及夜晚)', yue: 'Magic Kingdom (黃昏及夜晚)', sc: '神奇王国 (黄昏及夜晚)' } },
                                                                                    
                                                                                    // Hollywood Studios (Morning) -> L6 -> L7
-                                                                                   { id: 'swr', p: 'hsm', lv: 6, a: -242, d: 195, pal: 'cyan', cnt: '60', t: { en: 'Star Wars: Rise of Resistance', tc: '星戰：抵抗勢力崛起', yue: 'Star Wars: Rise of Resistance', sc: '星战：抵抗势力崛起' } },
-                                                                                   { id: 'oga', p: 'hsm', lv: 6, a: -212, d: 255, pal: 'cyan', cnt: '36', t: { en: 'Oga\'s Cantina', tc: 'Oga\'s Cantina 星戰酒吧', yue: 'Oga\'s Cantina 星戰酒吧', sc: 'Oga\'s Cantina 星战酒吧' } },
-                                                                                   { id: 'str', p: 'hsm', lv: 6, a: -182, d: 195, pal: 'cyan', cnt: '46', t: { en: 'Grand Ave & Star Tours', tc: '星際旅行 & 大道美食', yue: 'Star Tours & 大道美食', sc: '星际旅行 & 大道美食' } },
-                                                                                   { id: 'swr_v', p: 'swr', lv: 7, a: -242, d: 145, pal: 'cyan', cnt: '3', t: { en: 'Videos', tc: '影片', yue: '影片', sc: '视频' } },
-                                                                                   { id: 'oga_v', p: 'oga', lv: 7, a: -212, d: 145, pal: 'cyan', cnt: '2', t: { en: 'Videos', tc: '影片', yue: '影片', sc: '视频' } },
+                                                                                   { id: 'swr',   p: 'hsm', lv: 6, a: -242, d: 195, pal: 'cyan', cnt: '60', t: { en: 'Star Wars: Rise of Resistance', tc: '星戰：抵抗勢力崛起', yue: 'Star Wars: Rise of Resistance', sc: '星战：抵抗势力崛起' } },
+                                                                                   { id: 'oga',   p: 'hsm', lv: 6, a: -212, d: 255, pal: 'cyan', cnt: '36', t: { en: 'Oga\'s Cantina', tc: 'Oga\'s Cantina 星戰酒吧', yue: 'Oga\'s Cantina 星戰酒吧', sc: 'Oga\'s Cantina 星战酒吧' } },
+                                                                                   { id: 'str',   p: 'hsm', lv: 6, a: -182, d: 195, pal: 'cyan', cnt: '46', t: { en: 'Grand Ave & Star Tours', tc: '星際旅行 & 大道美食', yue: 'Star Tours & 大道美食', sc: '星际旅行 & 大道美食' } },
+                                                                                   { id: 'swr_v', p: 'swr', lv: 7, a: -242, d: 145, pal: 'cyan', cnt: '3',  t: { en: 'Videos', tc: '影片', yue: '影片', sc: '视频' } },
+                                                                                   { id: 'oga_v', p: 'oga', lv: 7, a: -212, d: 145, pal: 'cyan', cnt: '2',  t: { en: 'Videos', tc: '影片', yue: '影片', sc: '视频' } },
                                                                                    
                                                                                    // Hollywood Studios (Noon) -> L6 (Spread out cleanly)
                                                                                    { id: 'wdp', p: 'hsn', lv: 6, a: -188, d: 205, pal: 'blue', cnt: '61', t: { en: 'Walt Disney Presents', tc: '華特迪士尼展覽館', yue: 'Walt Disney Presents', sc: '华特迪士尼展览馆' } },
@@ -799,13 +835,13 @@
                                                                                    { id: 'csh', p: 'mka', lv: 6, a: -92,  d: 205, pal: 'gold', cnt: '18',  t: { en: 'Cheshire Café & Castle', tc: '柴郡貓咖啡館 & 城堡', yue: 'Cheshire Café & 城堡', sc: '柴郡猫咖啡馆 & 城堡' } },
                                                                                    
                                                                                    // Magic Kingdom (Dusk & Night) -> L6 -> L7 (All unified Purple + Widened)
-                                                                                   { id: 'par', p: 'mkd', lv: 6, a: -90, d: 220, pal: 'purple', cnt: '219', t: { en: 'Partners Statue (21:15 Fireworks)', tc: 'Partners 銅像 (21:15 煙花)', yue: 'Partners 銅像 (21:15 煙花)', sc: 'Partners 铜像 (21:15 烟花)' } },
-                                                                                   { id: 'trn', p: 'mkd', lv: 6, a: -60, d: 265, pal: 'purple', cnt: '4',   t: { en: 'TRON Lightcycle / Run', tc: '創極速光輪', yue: 'TRON 光輪過山車', sc: '创极速光轮' } },
-                                                                                   { id: 'fan', p: 'mkd', lv: 6, a: -30, d: 210, pal: 'purple', cnt: '14',  t: { en: 'Fantasyland & Barnstormer', tc: '夢幻世界 & 穀倉風暴', yue: 'Fantasyland 夢幻世界', sc: '梦幻世界 & 谷仓风暴' } },
-                                                                                   { id: 'par_v', p: 'par', lv: 7, a: -90, d: 145, pal: 'purple', cnt: '1', t: { en: 'Videos', tc: '影片', yue: '影片', sc: '视频' } },
+                                                                                   { id: 'par',   p: 'mkd', lv: 6, a: -90, d: 220, pal: 'purple', cnt: '219', t: { en: 'Partners Statue (21:15 Fireworks)', tc: 'Partners 銅像 (21:15 煙花)', yue: 'Partners 銅像 (21:15 煙花)', sc: 'Partners 铜像 (21:15 烟花)' } },
+                                                                                   { id: 'trn',   p: 'mkd', lv: 6, a: -60, d: 265, pal: 'purple', cnt: '4',   t: { en: 'TRON Lightcycle / Run', tc: '創極速光輪', yue: 'TRON 光輪過山車', sc: '创极速光轮' } },
+                                                                                   { id: 'fan',   p: 'mkd', lv: 6, a: -30, d: 210, pal: 'purple', cnt: '14',  t: { en: 'Fantasyland & Barnstormer', tc: '夢幻世界 & 穀倉風暴', yue: 'Fantasyland 夢幻世界', sc: '梦幻世界 & 谷仓风暴' } },
+                                                                                   { id: 'par_v', p: 'par', lv: 7, a: -90, d: 145, pal: 'purple', cnt: '1',   t: { en: 'Videos', tc: '影片', yue: '影片', sc: '视频' } },
                                                                                    
                                                                                    // Branch 2: Hong Kong -> Jul 13 -> Hung Hom (紅磡) -> 8 Coliseum Branches
-                                                                                   { id: 'hkg', p: 'n0', lv: 2, a: 22, d: 165, pal: 'pink', cnt: '338', t: { en: 'Hong Kong', tc: '香港', yue: '香港', sc: '香港' } },
+                                                                                   { id: 'hkg', p: 'n0',  lv: 2, a: 22, d: 165, pal: 'pink', cnt: '338', t: { en: 'Hong Kong', tc: '香港', yue: '香港', sc: '香港' } },
                                                                                    { id: 'j13', p: 'hkg', lv: 4, a: 22, d: 165, pal: 'pink', cnt: '254', t: { en: 'Jul 13', tc: '7月13日', yue: '7月13日', sc: '7月13日' } },
                                                                                    { id: 'hhm', p: 'j13', lv: 5, a: 22, d: 165, pal: 'pink', cnt: '248', t: { en: 'Hung Hom', tc: '紅磡', yue: '紅磡', sc: '红磡' } },
                                                                                    
@@ -827,7 +863,7 @@
                                                                                                         { id: 'n0', lv: 1, a: 0, d: 0, pal: 'blue', cnt: '2,492', t: { en: 'Sep 2024', tc: '2024年9月', yue: '2024年9月', sc: '2024年9月' } },
                                                                                                         
                                                                                                         // Branch 1: France -> Provence-Côte d'Azur (2,066)
-                                                                                                        { id: 'fra', p: 'n0', lv: 2, a: -115, d: 165, pal: 'green', cnt: '2,066', t: { en: 'France', tc: '法國', yue: '法國', sc: '法国' } },
+                                                                                                        { id: 'fra', p: 'n0',  lv: 2, a: -115, d: 165, pal: 'green', cnt: '2,066', t: { en: 'France', tc: '法國', yue: '法國', sc: '法国' } },
                                                                                                         { id: 'pac', p: 'fra', lv: 3, a: -115, d: 165, pal: 'green', cnt: '2,066', t: { en: 'Provence-Côte d\'Azur', tc: '普羅旺斯-藍色海岸', yue: '普羅旺斯-藍色海岸', sc: '普罗旺斯-蓝色海岸' } },
                                                                                                         
                                                                                                         // L4 Golden Days
@@ -837,22 +873,22 @@
                                                                                                         { id: 's14', p: 'pac', lv: 4, a: -55,  d: 185, pal: 'gold',  cnt: '262', t: { en: 'Sep 8 & 14 • Cannes', tc: '9月8及14日 • 坎城', yue: '9月8及14日 • 康城', sc: '9月8及14日 • 戛纳' } },
                                                                                                         
                                                                                                         // Sep 17 Marseille -> L5 -> L6 -> L7
-                                                                                                        { id: 'fsn', p: 's17', lv: 5, a: -195, d: 180, pal: 'green', cnt: '125', t: { en: 'Fort Saint-Nicolas (Afternoon)', tc: '聖尼古拉堡 (下午)', yue: '聖尼古拉堡 (晏晝)', sc: '圣尼古拉堡 (下午)' } },
-                                                                                                        { id: 'sqd', p: 's17', lv: 5, a: -162, d: 180, pal: 'green', cnt: '151', t: { en: 'Square Danjaume (Noon)', tc: '丹若姆廣場 (正午)', yue: '丹若姆廣場 (正午)', sc: '丹若姆广场 (正午)' } },
-                                                                                                        { id: 'ndg', p: 'fsn', lv: 6, a: -200, d: 180, pal: 'green', cnt: '48',  t: { en: 'Notre Dame de la Garde', tc: '守護聖母聖殿', yue: '守護聖母聖殿', sc: '守护圣母圣殿' } },
-                                                                                                        { id: 'muc', p: 'sqd', lv: 6, a: -160, d: 180, pal: 'green', cnt: '23',  t: { en: 'MUCEM Museum', tc: '地中海文明博物館', yue: '地中海文明博物館', sc: '地中海文明博物馆' } },
-                                                                                                        { id: 'ndg_p', p: 'ndg', lv: 7, a: -200, d: 140, pal: 'green', cnt: '1',  t: { en: 'Panoramas', tc: '全景相', yue: '全景相', sc: '全景相' } },
-                                                                                                        { id: 'muc_p', p: 'muc', lv: 7, a: -160, d: 140, pal: 'green', cnt: '12', t: { en: 'Portraits', tc: '人像', yue: '人像', sc: '人像' } },
+                                                                                                        { id: 'fsn',   p: 's17', lv: 5, a: -195, d: 180, pal: 'green', cnt: '125', t: { en: 'Fort Saint-Nicolas (Afternoon)', tc: '聖尼古拉堡 (下午)', yue: '聖尼古拉堡 (晏晝)', sc: '圣尼古拉堡 (下午)' } },
+                                                                                                        { id: 'sqd',   p: 's17', lv: 5, a: -162, d: 180, pal: 'green', cnt: '151', t: { en: 'Square Danjaume (Noon)', tc: '丹若姆廣場 (正午)', yue: '丹若姆廣場 (正午)', sc: '丹若姆广场 (正午)' } },
+                                                                                                        { id: 'ndg',   p: 'fsn', lv: 6, a: -200, d: 180, pal: 'green', cnt: '48',  t: { en: 'Notre Dame de la Garde', tc: '守護聖母聖殿', yue: '守護聖母聖殿', sc: '守护圣母圣殿' } },
+                                                                                                        { id: 'muc',   p: 'sqd', lv: 6, a: -160, d: 180, pal: 'green', cnt: '23',  t: { en: 'MUCEM Museum', tc: '地中海文明博物館', yue: '地中海文明博物館', sc: '地中海文明博物馆' } },
+                                                                                                        { id: 'ndg_p', p: 'ndg', lv: 7, a: -200, d: 140, pal: 'green', cnt: '1',   t: { en: 'Panoramas', tc: '全景相', yue: '全景相', sc: '全景相' } },
+                                                                                                        { id: 'muc_p', p: 'muc', lv: 7, a: -160, d: 140, pal: 'green', cnt: '12',  t: { en: 'Portraits', tc: '人像', yue: '人像', sc: '人像' } },
                                                                                                         
                                                                                                         // Sep 19 Nice -> L5 -> L6
-                                                                                                        { id: 'pda_a', p: 's19', lv: 5, a: -142, d: 185, pal: 'cyan', cnt: '160', t: { en: 'Promenade des Anglais (Afternoon)', tc: '英國人散步大道 (下午)', yue: '英國人散步大道 (晏晝)', sc: '英国人散步大道 (下午)' } },
-                                                                                                        { id: 'pda_n', p: 's19', lv: 5, a: -118, d: 185, pal: 'cyan', cnt: '119', t: { en: 'Promenade des Anglais (Noon)', tc: '英國人散步大道 (正午)', yue: '英國人散步大道 (正午)', sc: '英国人散步大道 (正午)' } },
-                                                                                                        { id: 'tnz', p: 'pda_a', lv: 6, a: -145, d: 185, pal: 'cyan', cnt: '19', t: { en: 'Terrasse Nietzsche & Port', tc: '尼采觀景台 & 尼斯港', yue: '尼采觀景台 & 尼斯港口', sc: '尼采观景台 & 尼斯港' } },
-                                                                                                        { id: 'fen', p: 'pda_n', lv: 6, a: -115, d: 185, pal: 'cyan', cnt: '9',  t: { en: 'Glacier Fenocchio', tc: '百年手工雪糕店', yue: 'Glacier Fenocchio 雪糕', sc: '百年手工冰淇淋店' } },
+                                                                                                        { id: 'pda_a', p: 's19',   lv: 5, a: -142, d: 185, pal: 'cyan', cnt: '160', t: { en: 'Promenade des Anglais (Afternoon)', tc: '英國人散步大道 (下午)', yue: '英國人散步大道 (晏晝)', sc: '英国人散步大道 (下午)' } },
+                                                                                                        { id: 'pda_n', p: 's19',   lv: 5, a: -118, d: 185, pal: 'cyan', cnt: '119', t: { en: 'Promenade des Anglais (Noon)', tc: '英國人散步大道 (正午)', yue: '英國人散步大道 (正午)', sc: '英国人散步大道 (正午)' } },
+                                                                                                        { id: 'tnz',   p: 'pda_a', lv: 6, a: -145, d: 185, pal: 'cyan', cnt: '19',  t: { en: 'Terrasse Nietzsche & Port', tc: '尼采觀景台 & 尼斯港', yue: '尼采觀景台 & 尼斯港口', sc: '尼采观景台 & 尼斯港' } },
+                                                                                                        { id: 'fen',   p: 'pda_n', lv: 6, a: -115, d: 185, pal: 'cyan', cnt: '9',   t: { en: 'Glacier Fenocchio', tc: '百年手工雪糕店', yue: 'Glacier Fenocchio 雪糕', sc: '百年手工冰淇淋店' } },
                                                                                                         
                                                                                                         // Sep 16 Marseille-St-Charles -> L5 -> L6
-                                                                                                        { id: 'msc_m', p: 's16', lv: 5, a: -92, d: 180, pal: 'blue', cnt: '116', t: { en: 'Marseille-St-Charles (Afternoon)', tc: '馬賽聖夏爾 (下午)', yue: '馬賽聖夏爾 (晏晝)', sc: '马赛圣夏尔 (下午)' } },
-                                                                                                        { id: 'inv',   p: 'msc_m', lv: 6, a: -92, d: 175, pal: 'blue', cnt: '23', t: { en: 'Invader Pixel Art', tc: '馬賽克街頭藝術', yue: 'Invader 馬賽克藝術', sc: '马赛克街头艺术' } },
+                                                                                                        { id: 'msc_m', p: 's16',   lv: 5, a: -92, d: 180, pal: 'blue', cnt: '116', t: { en: 'Marseille-St-Charles (Afternoon)', tc: '馬賽聖夏爾 (下午)', yue: '馬賽聖夏爾 (晏晝)', sc: '马赛圣夏尔 (下午)' } },
+                                                                                                        { id: 'inv',   p: 'msc_m', lv: 6, a: -92, d: 175, pal: 'blue', cnt: '23',  t: { en: 'Invader Pixel Art', tc: '馬賽克街頭藝術', yue: 'Invader 馬賽克藝術', sc: '马赛克街头艺术' } },
                                                                                                         
                                                                                                         // Sep 8 & 14 Cannes -> L5 -> L6
                                                                                                         { id: 'cro', p: 's14', lv: 5, a: -65, d: 185, pal: 'gold', cnt: '80', t: { en: 'La Croisette (Night)', tc: '十字大道 (夜晚)', yue: '十字大道 (夜晚)', sc: '十字大道 (夜晚)' } },
@@ -861,18 +897,18 @@
                                                                                                         { id: 'csg', p: 'suq', lv: 6, a: -38, d: 180, pal: 'gold', cnt: '9',  t: { en: 'Cannes Sign', tc: '坎城地標', yue: '康城地標', sc: '戛纳地标' } },
                                                                                                         
                                                                                                         // Branch 2: Monaco (302) -> Sep 20 Place Sainte-Dévote -> L5 -> L6 -> L7
-                                                                                                        { id: 'mco', p: 'n0', lv: 2, a: 28, d: 170, pal: 'purple', cnt: '302', t: { en: 'Monaco', tc: '摩納哥', yue: '摩納哥', sc: '摩纳哥' } },
-                                                                                                        { id: 'psd', p: 'mco', lv: 4, a: 28, d: 170, pal: 'purple', cnt: '302', t: { en: 'Sep 20 • Place Sainte-Dévote', tc: '9月20日 • 聖德沃特廣場', yue: '9月20日 • 聖德沃特廣場', sc: '9月20日 • 圣德沃特广场' } },
-                                                                                                        { id: 'mcn', p: 'psd', lv: 5, a: 8,  d: 185, pal: 'purple', cnt: '235', t: { en: 'Monte-Carlo (Noon)', tc: '蒙地卡羅 (正午)', yue: '蒙地卡羅 (正午)', sc: '蒙特卡洛 (正午)' } },
-                                                                                                        { id: 'pha', p: 'psd', lv: 5, a: 48, d: 185, pal: 'purple', cnt: '45',  t: { en: 'Port Hercule (Afternoon)', tc: '赫庫勒斯港 (下午)', yue: '赫庫勒斯港 (晏晝)', sc: '赫库勒斯港 (下午)' } },
-                                                                                                        { id: 'pcc', p: 'mcn', lv: 6, a: 8,  d: 185, pal: 'purple', cnt: '28',  t: { en: 'Prince\'s Car Collection & Casino', tc: '親王古董車收藏 & 賭場廣場', yue: '親王古董車收藏 & 賭場', sc: '亲王古董车收藏 & 赌场' } },
-                                                                                                        { id: 'fhp', p: 'pha', lv: 6, a: 48, d: 185, pal: 'purple', cnt: '7',   t: { en: 'Fairmont Hairpin (F1)', tc: '費爾蒙髮夾彎 (F1賽道)', yue: '費爾蒙髮夾彎 (F1賽道)', sc: '费尔蒙发夹弯 (F1赛道)' } },
-                                                                                                        { id: 'fhp_v', p: 'fhp', lv: 7, a: 48, d: 140, pal: 'purple', cnt: '2', t: { en: 'Videos', tc: '影片', yue: '影片', sc: '视频' } },
+                                                                                                        { id: 'mco',   p: 'n0',  lv: 2, a: 28, d: 170, pal: 'purple', cnt: '302', t: { en: 'Monaco', tc: '摩納哥', yue: '摩納哥', sc: '摩纳哥' } },
+                                                                                                        { id: 'psd',   p: 'mco', lv: 4, a: 28, d: 170, pal: 'purple', cnt: '302', t: { en: 'Sep 20 • Place Sainte-Dévote', tc: '9月20日 • 聖德沃特廣場', yue: '9月20日 • 聖德沃特廣場', sc: '9月20日 • 圣德沃特广场' } },
+                                                                                                        { id: 'mcn',   p: 'psd', lv: 5, a: 8,  d: 185, pal: 'purple', cnt: '235', t: { en: 'Monte-Carlo (Noon)', tc: '蒙地卡羅 (正午)', yue: '蒙地卡羅 (正午)', sc: '蒙特卡洛 (正午)' } },
+                                                                                                        { id: 'pha',   p: 'psd', lv: 5, a: 48, d: 185, pal: 'purple', cnt: '45',  t: { en: 'Port Hercule (Afternoon)', tc: '赫庫勒斯港 (下午)', yue: '赫庫勒斯港 (晏晝)', sc: '赫库勒斯港 (下午)' } },
+                                                                                                        { id: 'pcc',   p: 'mcn', lv: 6, a: 8,  d: 185, pal: 'purple', cnt: '28',  t: { en: 'Prince\'s Car Collection & Casino', tc: '親王古董車收藏 & 賭場廣場', yue: '親王古董車收藏 & 賭場', sc: '亲王古董车收藏 & 赌场' } },
+                                                                                                        { id: 'fhp',   p: 'pha', lv: 6, a: 48, d: 185, pal: 'purple', cnt: '7',   t: { en: 'Fairmont Hairpin (F1)', tc: '費爾蒙髮夾彎 (F1賽道)', yue: '費爾蒙髮夾彎 (F1賽道)', sc: '费尔蒙发夹弯 (F1赛道)' } },
+                                                                                                        { id: 'fhp_v', p: 'fhp', lv: 7, a: 48, d: 140, pal: 'purple', cnt: '2',   t: { en: 'Videos', tc: '影片', yue: '影片', sc: '视频' } },
                                                                                                         
                                                                                                         // Branch 3: Hong Kong (40) -> Sep 29 Sir Cecil's Ride (22) -> L7 Panoramas
-                                                                                                        { id: 'hkg', p: 'n0', lv: 2, a: 145, d: 165, pal: 'orange', cnt: '40', t: { en: 'Hong Kong', tc: '香港', yue: '香港', sc: '香港' } },
-                                                                                                        { id: 'scr', p: 'hkg', lv: 5, a: 145, d: 170, pal: 'orange', cnt: '22', t: { en: 'Sep 29 • Sir Cecil\'s Ride', tc: '9月29日 • 金督馳馬徑', yue: '9月29日 • 金督馳馬徑', sc: '9月29日 • 金督驰马径' } },
-                                                                                                        { id: 'scr_p', p: 'scr', lv: 7, a: 145, d: 145, pal: 'orange', cnt: '1', t: { en: 'Panoramas', tc: '全景相', yue: '全景相', sc: '全景相' } }
+                                                                                                        { id: 'hkg',   p: 'n0',  lv: 2, a: 145, d: 165, pal: 'orange', cnt: '40', t: { en: 'Hong Kong', tc: '香港', yue: '香港', sc: '香港' } },
+                                                                                                        { id: 'scr',   p: 'hkg', lv: 5, a: 145, d: 170, pal: 'orange', cnt: '22', t: { en: 'Sep 29 • Sir Cecil\'s Ride', tc: '9月29日 • 金督馳馬徑', yue: '9月29日 • 金督馳馬徑', sc: '9月29日 • 金督驰马径' } },
+                                                                                                        { id: 'scr_p', p: 'scr', lv: 7, a: 145, d: 145, pal: 'orange', cnt: '1',  t: { en: 'Panoramas', tc: '全景相', yue: '全景相', sc: '全景相' } }
                                                                                                         ])
                 };
                 
@@ -985,57 +1021,57 @@
                         : '';
                         
                         el.innerHTML = `
-                        <div class="folder-card-box" style="filter: drop-shadow(0 6px 14px ${glowColor}40);">
-                            <div class="folder-back-glass"></div>
-                    
-                            <div class="folder-photo-pocket">
-                                <svg viewBox="0 0 100 75" class="w-full h-full">
-                                    <defs>
-                                        <linearGradient id="bg_${n.id}" x1="0" y1="0" x2="1" y2="1">
-                                            <stop offset="0%" stop-color="${p.c2}"/>
-                                            <stop offset="55%" stop-color="${p.c1}"/>
-                                            <stop offset="100%" stop-color="#09090d"/>
-                                        </linearGradient>
-                                    </defs>
-                                    <rect x="4" y="18" width="92" height="53" rx="8" fill="url(#bg_${n.id})" opacity="0.92"/>
-                                    <circle cx="${bx1}" cy="${by1}" r="14" fill="${p.bokeh}" opacity="0.38" filter="blur(5px)"/>
-                                    <circle cx="${bx2}" cy="${by2}" r="9" fill="#ffffff" opacity="0.28" filter="blur(3px)"/>
-                                    <path d="M 4,52 Q 32,${40 + (idx % 10)} 58,49 T 96,44 L 96,71 L 4,71 Z" fill="${glowColor}" opacity="0.32"/>
-                                    <rect x="0" y="34" width="100" height="41" fill="rgba(0,0,0,0.42)"/>
-                                    <path d="M 0,17 L 65,17 L 35,75 L 0,75 Z" fill="rgba(255,255,255,0.11)"/>
-                                </svg>
-                            </div>
-                    
-                            <svg viewBox="0 0 100 75" class="folder-rim-svg">
-                                <path d="${BACK_SVG_PATH}" fill="none" stroke="${rimStroke}" stroke-width="0.9"/>
-                                <path d="${FRONT_SVG_PATH}" fill="none" stroke="${rimStroke}" stroke-width="0.85"/>
-                                <path d="M 8,17.5 L 92,17.5" fill="none" stroke="${innerHighlight}" stroke-width="0.7" opacity="0.75"/>
-                            </svg>
-                    
-                            ${badgeHtml}
-                    
-                            <div class="folder-text absolute inset-0 flex flex-col justify-end px-2 pb-1.5 pointer-events-none z-10">
-                                <div class="text-[10.5px] font-bold leading-[1.12] line-clamp-2 tracking-tight" style="color:${textColor}; text-shadow: 0 1px 3px rgba(0,0,0,0.95);">
-                                    ${n.t[currentLang]}
-                                </div>
-                                <div class="text-[8.5px] font-medium opacity-85 mt-0.5" style="color:${p.bokeh}; text-shadow: 0 1px 2px #000;">
-                                    ${n.cnt}${unitSuffix()}
-                                </div>
-                            </div>
-                        </div>
-                    `;
-                    
-                    el.addEventListener('mouseenter', () => { hoveredId = n.id; });
-                    el.addEventListener('mouseleave', () => { hoveredId = null; });
-                    el.addEventListener('click', (e) => {
-                        e.stopPropagation();
-                        targetScale = Math.max(targetScale, 0.88);
-                        targetCamX = width / 2 - n.x * targetScale;
-                        targetCamY = height / 2 - n.y * targetScale;
-                    });
-                    
-                    worldEl.appendChild(el);
-                    domNodes.set(n.id, { el, node: n });
+              <div class="folder-card-box" style="filter: drop-shadow(0 6px 14px ${glowColor}40);">
+                <div class="folder-back-glass"></div>
+                
+                <div class="folder-photo-pocket">
+                  <svg viewBox="0 0 100 75" class="w-full h-full">
+                    <defs>
+                      <linearGradient id="bg_${n.id}" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="${p.c2}"/>
+                        <stop offset="55%" stop-color="${p.c1}"/>
+                        <stop offset="100%" stop-color="#09090d"/>
+                      </linearGradient>
+                    </defs>
+                    <rect x="4" y="18" width="92" height="53" rx="8" fill="url(#bg_${n.id})" opacity="0.92"/>
+                    <circle cx="${bx1}" cy="${by1}" r="14" fill="${p.bokeh}" opacity="0.38" filter="blur(5px)"/>
+                    <circle cx="${bx2}" cy="${by2}" r="9" fill="#ffffff" opacity="0.28" filter="blur(3px)"/>
+                    <path d="M 4,52 Q 32,${40 + (idx % 10)} 58,49 T 96,44 L 96,71 L 4,71 Z" fill="${glowColor}" opacity="0.32"/>
+                    <rect x="0" y="34" width="100" height="41" fill="rgba(0,0,0,0.42)"/>
+                    <path d="M 0,17 L 65,17 L 35,75 L 0,75 Z" fill="rgba(255,255,255,0.11)"/>
+                  </svg>
+                </div>
+                
+                <svg viewBox="0 0 100 75" class="folder-rim-svg">
+                  <path d="${BACK_SVG_PATH}" fill="none" stroke="${rimStroke}" stroke-width="0.9"/>
+                  <path d="${FRONT_SVG_PATH}" fill="none" stroke="${rimStroke}" stroke-width="0.85"/>
+                  <path d="M 8,17.5 L 92,17.5" fill="none" stroke="${innerHighlight}" stroke-width="0.7" opacity="0.75"/>
+                </svg>
+                
+                ${badgeHtml}
+                
+                <div class="folder-text absolute inset-0 flex flex-col justify-end px-2 pb-1.5 pointer-events-none z-10">
+                  <div class="text-[10.5px] font-bold leading-[1.12] line-clamp-2 tracking-tight" style="color:${textColor}; text-shadow: 0 1px 3px rgba(0,0,0,0.95);">
+                    ${n.t[currentLang]}
+                  </div>
+                  <div class="text-[8.5px] font-medium opacity-85 mt-0.5" style="color:${p.bokeh}; text-shadow: 0 1px 2px #000;">
+                    ${n.cnt}${unitSuffix()}
+                  </div>
+                </div>
+              </div>
+            `;
+            
+            el.addEventListener('mouseenter', () => { hoveredId = n.id; });
+            el.addEventListener('mouseleave', () => { hoveredId = null; });
+            el.addEventListener('click', (e) => {
+                e.stopPropagation();
+                targetScale = Math.max(targetScale, 0.88);
+                targetCamX = width / 2 - n.x * targetScale;
+                targetCamY = height / 2 - n.y * targetScale;
+            });
+            
+            worldEl.appendChild(el);
+            domNodes.set(n.id, { el, node: n });
                     });
                 }
                 
@@ -1334,7 +1370,7 @@
                 applyPageLocalization();
                 initStardust();
                 renderDOMCards();
-                requestAnimationFrame(animate);
+                animate();
             })();
         </script>
     </body>
