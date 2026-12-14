@@ -1,2 +1,0 @@
-# offloadai-web
-Privacy Page
