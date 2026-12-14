@@ -1,51 +1,136 @@
+<!--
+// ==========================================
+// File: privacy.html
+// Project: OffloadAI
+// Version: 2.0.0
+// Description: Bilingual Privacy Policy page with Light/Dark theme sync (localStorage + prefers-color-scheme) and adaptive Favicons.
+// Created by Anthony on 17/8/2026.
+// ==========================================
+-->
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Privacy Policy - OffloadAI</title>
-    <style>
-        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #0a0a0c; color: #e5e5ea; line-height: 1.6; max-width: 720px; margin: 0 auto; padding: 40px 20px; }
-        h1 { color: #00e5ff; font-size: 28px; margin-bottom: 4px; }
-        h2 { color: #ffffff; font-size: 18px; margin-top: 28px; border-bottom: 1px solid #2c2c2e; padding-bottom: 6px; }
-        p, li { color: #aeaeb2; font-size: 15px; }
-        .date { color: #8e8e93; font-size: 13px; margin-bottom: 32px; }
-        a { color: #00e5ff; text-decoration: none; }
-        .lang-divider { margin: 48px 0; border-top: 1px dashed #3a3a3c; }
-    </style>
-</head>
-<body>
-    <h1>Privacy Policy for OffloadAI</h1>
-    <div class="date">Last Updated: November 2026</div>
-
-    <h2>1. Core Privacy Principle: 100% On-Device Processing</h2>
-    <p>OffloadAI is built with a strict privacy-first architecture. All photo scanning, metadata analysis (creation dates, EXIF coordinates), spatial-temporal clustering, and natural language processing (powered by Apple's on-device FoundationModels and NaturalLanguage frameworks) occur <strong>exclusively on your iOS device</strong>. We do not operate any cloud servers for photo processing, and your photos, videos, or personal library data are never uploaded, transmitted, or stored externally by us.</p>
-
-    <h2>2. Photo Library & External Storage Access</h2>
-    <ul>
-        <li><strong>Photo Library (PhotoKit)</strong>: Used solely to read asset metadata for local folder organization, stream original assets during user-initiated backups, and move backed-up assets to the iOS "Recently Deleted" album upon your explicit confirmation.</li>
-        <li><strong>External Storage (FileManager)</strong>: Used solely to write your selected photos and folder structures to the external USB-C drive or local directory you explicitly authorize via the iOS Document Picker.</li>
-    </ul>
-
-    <h2>3. Location Data & Apple MapKit</h2>
-    <p>OffloadAI does not track your real-time physical location. To resolve GPS coordinates embedded in your photos into readable landmark or venue names, the app sends anonymous coordinate queries to <strong>Apple MapKit APIs</strong> (MKLocalSearch and MKReverseGeocodingRequest). When offline, the app relies on a bundled, read-only local spatial database.</p>
-
-    <h2>4. Speech Recognition & Microphone</h2>
-    <p>When you use the optional voice input feature to search or organize photos, audio is processed via Apple's native SFSpeechRecognizer and AVAudioRecorder for visual audio-level feedback. No voice recordings are saved or transmitted to us.</p>
-
-    <h2>5. In-App Purchases & Quota Sync</h2>
-    <p>All transactions are processed securely through <strong>Apple StoreKit 2</strong>. We do not have access to your credit card or billing details. To preserve your free trial quota and Pro entitlement status across app reinstalls, non-identifiable quota state flags are stored locally in the iOS Keychain, synchronized via your personal iCloud Key-Value Store (NSUbiquitousKeyValueStore), and recorded as a metadata file (<code>.offload_quota_seal.json</code>) inside your backup directory.</p>
-
-    <h2>6. Third-Party Analytics & Website Waitlist</h2>
-    <p>The OffloadAI iOS app contains <strong>zero</strong> third-party advertising SDKs, tracking pixels, or behavioral analytics frameworks. If you voluntarily submit your email address to the TestFlight waitlist on <code>offloadai.space</code>, your email is processed via Loops.so solely to send you early access invitations and product launch updates. We never sell, rent, or share your email address with third parties, and you may unsubscribe at any time.</p>
-
-    <h2>7. Contact Us</h2>
-    <p>If you have any questions about this Privacy Policy, please contact us at: <a href="mailto:support@offloadai.space">support@offloadai.space</a></p>
-
-    <div class="lang-divider"></div>
-
-    <h1>OffloadAI 私隱政策</h1>
-    <div class="date">最後更新：2026年11月</div>
-    <p>OffloadAI 採用嚴格的「100% 裝置端本地運算」架構。所有相片掃描、EXIF 時空聚類分析、自然語言處理及外置硬碟寫入均完全在你的 iPhone 上離線或本地執行。我們絕不設任何雲端伺服器收集、上傳或儲存你的相片、影片、語音或個人資料。地標查名僅透過 Apple 原生 MapKit 進行匿名座標解析；內購交易完全由 Apple StoreKit 2 處理。如你於官網主動登記 TestFlight 候補名單，所提供之電郵地址僅透過 Loops.so 用於發送測試邀請及上線通知，絕不作其他用途或轉交第三方。如有查詢，請聯絡：<a href="mailto:support@offloadai.space">support@offloadai.space</a></p>
-</body>
+    <head>
+        <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+                <title>Privacy Policy - OffloadAI</title>
+                <link rel="icon" type="image/png" href="app_icon_dark.png">
+                    <link rel="icon" type="image/png" href="app_icon_light.png" media="(prefers-color-scheme: light)">
+                        <link rel="icon" type="image/png" href="app_icon_dark.png" media="(prefers-color-scheme: dark)">
+                            <link rel="apple-touch-icon" sizes="180x180" href="app_icon_dark.png">
+                                <link rel="apple-touch-icon" sizes="180x180" href="app_icon_light.png" media="(prefers-color-scheme: light)">
+                                    <link rel="apple-touch-icon" sizes="180x180" href="app_icon_dark.png" media="(prefers-color-scheme: dark)">
+                                        <script>
+                                            (function() {
+                                                const saved = localStorage.getItem('color-theme');
+                                                const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+                                                if (saved === 'light' || (!saved && !prefersDark)) {
+                                                    document.documentElement.classList.remove('dark');
+                                                } else {
+                                                    document.documentElement.classList.add('dark');
+                                                }
+                                            })();
+                                        </script>
+                                        <style>
+                                            :root {
+                                                --bg: #f5f5f7;
+                                                --text-primary: #1d1d1f;
+                                                --text-secondary: #424245;
+                                                --text-muted: #6e6e73;
+                                                --accent: #0284c7;
+                                                --border: #d2d2d7;
+                                                --code-bg: rgba(0, 0, 0, 0.06);
+                                                --btn-bg: rgba(0, 0, 0, 0.05);
+                                                --btn-hover: rgba(0, 0, 0, 0.1);
+                                            }
+                                            html.dark {
+                                                --bg: #0a0a0c;
+                                                --text-primary: #ffffff;
+                                                --text-secondary: #aeaeb2;
+                                                --text-muted: #8e8e93;
+                                                --accent: #00e5ff;
+                                                --border: #2c2c2e;
+                                                --code-bg: rgba(255, 255, 255, 0.08);
+                                                --btn-bg: rgba(255, 255, 255, 0.08);
+                                                --btn-hover: rgba(255, 255, 255, 0.16);
+                                            }
+                                            body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: var(--bg); color: var(--text-secondary); line-height: 1.65; max-width: 720px; margin: 0 auto; padding: 28px 20px 60px; transition: background-color 0.25s ease, color 0.25s ease; }
+                                            .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 32px; padding-bottom: 16px; border-bottom: 1px solid var(--border); }
+                                            .brand-link { display: inline-flex; align-items: center; gap: 10px; color: var(--text-primary); font-weight: 600; font-size: 15px; text-decoration: none; }
+                                            .brand-link img { width: 26px; height: 26px; border-radius: 6px; object-fit: cover; }
+                                            .icon-light { display: block; }
+                                            .icon-dark { display: none; }
+                                            html.dark .icon-light { display: none; }
+                                            html.dark .icon-dark { display: block; }
+                                            .theme-btn { background: var(--btn-bg); border: 1px solid var(--border); color: var(--text-muted); border-radius: 9999px; width: 36px; height: 36px; padding: 0; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: background-color 0.2s ease, color 0.2s ease; }
+                                            .theme-btn:hover { background: var(--btn-hover); color: var(--text-primary); }
+                                            .theme-btn svg { width: 16px; height: 16px; }
+                                            h1 { color: var(--accent); font-size: 28px; margin: 0 0 4px; letter-spacing: -0.02em; }
+                                            h2 { color: var(--text-primary); font-size: 18px; margin-top: 28px; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+                                            p, li { color: var(--text-secondary); font-size: 15px; }
+                                            strong { color: var(--text-primary); }
+                                            code { background: var(--code-bg); color: var(--text-primary); padding: 2px 6px; border-radius: 5px; font-size: 13px; }
+                                            .date { color: var(--text-muted); font-size: 13px; margin-bottom: 28px; }
+                                            a { color: var(--accent); text-decoration: none; }
+                                            a:hover { text-decoration: underline; }
+                                            .lang-divider { margin: 48px 0; border-top: 1px dashed var(--border); }
+                                        </style>
+    </head>
+    <body>
+        <nav class="top-bar">
+            <a href="index.html" class="brand-link">
+                <img src="app_icon_light.png" alt="OffloadAI" class="icon-light" onerror="this.style.display='none'">
+                    <img src="app_icon_dark.png" alt="OffloadAI" class="icon-dark" onerror="this.style.display='none'">
+                        <span>&larr; OffloadAI</span>
+                    </a>
+            <button id="theme-toggle" type="button" class="theme-btn" aria-label="Toggle Dark/Light Mode">
+                <svg class="icon-dark" fill="currentColor" viewBox="0 0 20 20">
+                    <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>
+                </svg>
+                <svg class="icon-light" fill="currentColor" viewBox="0 0 20 20">
+                    <path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd" clip-rule="evenodd"></path>
+                </svg>
+            </button>
+        </nav>
+        
+        <h1>Privacy Policy for OffloadAI</h1>
+        <div class="date">Last Updated: December 2026</div>
+        
+        <h2>1. Core Privacy Principle: 100% On-Device Processing</h2>
+        <p>OffloadAI is built with a strict privacy-first architecture. All photo scanning, metadata analysis (creation dates, EXIF coordinates), spatial-temporal clustering, and natural language processing (powered by Apple's on-device FoundationModels and NaturalLanguage frameworks) occur <strong>exclusively on your iOS device</strong>. We do not operate any cloud servers for photo processing, and your photos, videos, or personal library data are never uploaded, transmitted, or stored externally by us.</p>
+        
+        <h2>2. Photo Library &amp; External Storage Access</h2>
+        <ul>
+            <li><strong>Photo Library (PhotoKit)</strong>: Used solely to read asset metadata for local folder organization, stream original assets during user-initiated backups, and move backed-up assets to the iOS "Recently Deleted" album upon your explicit confirmation.</li>
+            <li><strong>External Storage (FileManager)</strong>: Used solely to write your selected photos and folder structures to the external USB-C drive or local directory you explicitly authorize via the iOS Document Picker.</li>
+        </ul>
+        
+        <h2>3. Location Data &amp; Apple MapKit</h2>
+        <p>OffloadAI does not track your real-time physical location. To resolve GPS coordinates embedded in your photos into readable landmark or venue names, the app sends anonymous coordinate queries to <strong>Apple MapKit APIs</strong> (MKLocalSearch and MKReverseGeocodingRequest). When offline, the app relies on a bundled, read-only local spatial database.</p>
+        
+        <h2>4. Speech Recognition &amp; Microphone</h2>
+        <p>When you use the optional voice input feature to search or organize photos, audio is processed via Apple's native SFSpeechRecognizer and AVAudioRecorder for visual audio-level feedback. No voice recordings are saved or transmitted to us.</p>
+        
+        <h2>5. In-App Purchases &amp; Quota Sync</h2>
+        <p>All transactions are processed securely through <strong>Apple StoreKit 2</strong>. We do not have access to your credit card or billing details. To preserve your free trial quota and Pro entitlement status across app reinstalls, non-identifiable quota state flags are stored locally in the iOS Keychain, synchronized via your personal iCloud Key-Value Store (NSUbiquitousKeyValueStore), and recorded as a metadata file (<code>.offload_quota_seal.json</code>) inside your backup directory.</p>
+        
+        <h2>6. Third-Party Analytics &amp; Website Waitlist</h2>
+        <p>The OffloadAI iOS app contains <strong>zero</strong> third-party advertising SDKs, tracking pixels, or behavioral analytics frameworks. If you voluntarily submit your email address to the TestFlight waitlist on <code>offloadai.space</code>, your email is processed via Loops.so solely to send you early access invitations and product launch updates. We never sell, rent, or share your email address with third parties, and you may unsubscribe at any time.</p>
+        
+        <h2>7. Contact Us</h2>
+        <p>If you have any questions about this Privacy Policy, please contact us at: <a href="mailto:support@offloadai.space">support@offloadai.space</a></p>
+        
+        <div class="lang-divider"></div>
+        
+        <h1>OffloadAI 私隱政策</h1>
+        <div class="date">最後更新：2026年12月</div>
+        <p>OffloadAI 採用嚴格的「100% 裝置端本地運算」架構。所有相片掃描、EXIF 時空聚類分析、自然語言處理及外置硬碟寫入均完全在你的 iPhone 上離線或本地執行。我們絕不設任何雲端伺服器收集、上傳或儲存你的相片、影片、語音或個人資料。地標查名僅透過 Apple 原生 MapKit 進行匿名座標解析；內購交易完全由 Apple StoreKit 2 處理。如你於官網主動登記 TestFlight 候補名單，所提供之電郵地址僅透過 Loops.so 用於發送測試邀請及上線通知，絕不作其他用途或轉交第三方。如有查詢，請聯絡：<a href="mailto:support@offloadai.space">support@offloadai.space</a></p>
+        
+        <script>
+            document.getElementById('theme-toggle').addEventListener('click', function() {
+                document.documentElement.classList.toggle('dark');
+                const isDark = document.documentElement.classList.contains('dark');
+                localStorage.setItem('color-theme', isDark ? 'dark' : 'light');
+            });
+        </script>
+    </body>
 </html>
