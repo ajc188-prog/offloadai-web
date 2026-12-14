@@ -19,9 +19,9 @@
                             <meta name="description" content="Map your chaotic photo library into interactive 4D neural fireworks. Export originals losslessly into date-and-place-organized folders on your external drive. Safely reclaim iPhone storage. 100% On-Device. Zero Cloud.">
                                 
                                 
-                                <!-- Favicons & Apple Touch Icons (Dynamic Light/Dark Sync + 32x32 PNG/ICO) -->
-                                <link id="dynamic-favicon" rel="icon" type="image/png" sizes="32x32" href="/favicon.png?v=4">
-                                    <link rel="apple-touch-icon" sizes="180x180" href="/app_icon_dark.png?v=4">
+                                <!-- Favicons & Apple Touch Icons -->
+                                <link rel="icon" type="image/png" sizes="32x32" href="/favicon_light.png?v=5">
+                                    <link rel="apple-touch-icon" sizes="180x180" href="/app_icon_light.png?v=5">
                                         
                                         <!-- Open Graph / Social Preview (iMessage, WhatsApp, LinkedIn, Threads) -->
                                         <meta property="og:type" content="website">
@@ -49,17 +49,11 @@
                                                                                                         <link rel="stylesheet" href="styles.css">
                                                                                                             
                                                                                                             <script>
-                                                                                                                (function() {
-                                                                                                                    const isLight = localStorage.getItem('color-theme') === 'light';
-                                                                                                                    const fav = document.getElementById('dynamic-favicon');
-                                                                                                                    if (isLight) {
-                                                                                                                        document.documentElement.classList.remove('dark');
-                                                                                                                        if (fav) fav.href = '/favicon_light.png?v=4';
-                                                                                                                    } else {
-                                                                                                                        document.documentElement.classList.add('dark');
-                                                                                                                        if (fav) fav.href = '/favicon.png?v=4';
-                                                                                                                    }
-                                                                                                                })();
+                                                                                                                if (localStorage.getItem('color-theme') === 'light') {
+                                                                                                                    document.documentElement.classList.remove('dark');
+                                                                                                                } else {
+                                                                                                                    document.documentElement.classList.add('dark');
+                                                                                                                }
                                                                                                             </script>
                                                                                                             
                                                                                                             <style>
@@ -710,10 +704,7 @@
                 
                 themeToggleBtn.addEventListener('click', () => {
                     document.documentElement.classList.toggle('dark');
-                    const darkNow = isDark();
-                    localStorage.setItem('color-theme', darkNow ? 'dark' : 'light');
-                    const fav = document.getElementById('dynamic-favicon');
-                    if (fav) fav.href = darkNow ? '/favicon.png?v=4' : '/favicon_light.png?v=4';
+                    localStorage.setItem('color-theme', isDark() ? 'dark' : 'light');
                     renderDOMCards();
                 });
                 

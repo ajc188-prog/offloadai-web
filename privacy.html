@@ -13,31 +13,18 @@
         <meta charset="UTF-8">
             <meta name="viewport" content="width=device-width, initial-scale=1.0">
                 <title>Privacy Policy - OffloadAI</title>
-                <link id="dynamic-favicon" rel="icon" type="image/png" sizes="32x32" href="/favicon.png?v=4">
-                    <link rel="apple-touch-icon" sizes="180x180" href="/app_icon_dark.png?v=4">
+                <link rel="icon" type="image/png" sizes="32x32" href="/favicon_light.png?v=5">
+                    <link rel="apple-touch-icon" sizes="180x180" href="/app_icon_light.png?v=5">
                         <script>
                             (function() {
                                 const saved = localStorage.getItem('color-theme');
                                 const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-                                const fav = document.getElementById('dynamic-favicon');
                                 if (saved === 'light' || (!saved && !prefersDark)) {
                                     document.documentElement.classList.remove('dark');
-                                    if (fav) fav.href = '/favicon_light.png?v=4';
                                 } else {
                                     document.documentElement.classList.add('dark');
-                                    if (fav) fav.href = '/favicon.png?v=4';
                                 }
                             })();
-                        </script>
-                        (function() {
-                        const saved = localStorage.getItem('color-theme');
-                        const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-                        if (saved === 'light' || (!saved && !prefersDark)) {
-                        document.documentElement.classList.remove('dark');
-                        } else {
-                        document.documentElement.classList.add('dark');
-                        }
-                        })();
                         </script>
                         <style>
                             :root {
@@ -245,10 +232,7 @@
                 
                 document.getElementById('theme-toggle').addEventListener('click', () => {
                     document.documentElement.classList.toggle('dark');
-                    const darkNow = document.documentElement.classList.contains('dark');
-                    localStorage.setItem('color-theme', darkNow ? 'dark' : 'light');
-                    const fav = document.getElementById('dynamic-favicon');
-                    if (fav) fav.href = darkNow ? '/favicon.png?v=4' : '/favicon_light.png?v=4';
+                    localStorage.setItem('color-theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
                 });
                 
                 applyLang();
