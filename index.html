@@ -16,7 +16,7 @@
                     <meta http-equiv="Pragma" content="no-cache">
                         <meta http-equiv="Expires" content="0">
                             <title>OffloadAI | Stop sorting files. Start reliving memories.</title>
-                            <meta name="description" content="Map your chaotic photo library into interactive 4D neural fireworks. Export originals losslessly into date-and-place-organized folders on your external drive. Safely reclaim iPhone storage. 100% On-Device. Zero Cloud.">
+                            <meta name="description" content="Group years of photos into trips and events on your iPhone or iPad, then export the originals directly to a USB-C SSD — preserving EXIF and your timeline. On-device processing.">
                                 
                                 
                                 <!-- Favicons & Apple Touch Icons -->
@@ -28,7 +28,7 @@
                                             <meta property="og:url" content="https://offloadai.space/">
                                                 <meta property="og:site_name" content="OffloadAI">
                                                     <meta property="og:title" content="OffloadAI — Stop sorting files. Start reliving memories.">
-                                                        <meta property="og:description" content="Map your chaotic photo library into interactive 4D neural fireworks. Export originals losslessly into date-and-place-organized folders on your external drive. 100% On-Device. Zero Cloud.">
+                                                        <meta property="og:description" content="Group years of photos into trips and events on your iPhone or iPad, then export the originals directly to a USB-C SSD — preserving EXIF and your timeline. On-device processing.">
                                                             <meta property="og:image" content="https://offloadai.space/og-image.png">
                                                                 <meta property="og:image:width" content="1200">
                                                                     <meta property="og:image:height" content="610">
@@ -37,7 +37,7 @@
                                                                         <meta name="twitter:card" content="summary_large_image">
                                                                             <meta name="twitter:site" content="@offloadai_app">
                                                                                 <meta name="twitter:title" content="OffloadAI — Stop sorting files. Start reliving memories.">
-                                                                                    <meta name="twitter:description" content="Map your chaotic photo library into interactive 4D neural fireworks. Export originals losslessly to your external drive. 100% On-Device. Zero Cloud.">
+                                                                                    <meta name="twitter:description" content="Group years of photos into trips and events on your iPhone or iPad, then export the originals directly to a USB-C SSD — preserving EXIF and your timeline.">
                                                                                         <meta name="twitter:image" content="https://offloadai.space/og-image.png">
                                                                                             
                                                                                             <!-- Inter & JetBrains Mono Fonts (San Francisco / SF Mono fallback) -->
@@ -332,29 +332,15 @@
                                 <img
                                     id="blob-img-light"
                                     src="blob_screen_en_light.png"
-                                    alt="OffloadAI Welcome Screen (Light)"
+                                    alt="OffloadAI greeting and natural-language photo organization interface in light mode"
                                     class="absolute inset-0 w-full h-full object-cover z-20 block dark:hidden"
-                                    onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='blob_screen_light.png';}else{this.style.display='none';}"
                                     >
                                     <img
                                         id="blob-img-dark"
                                         src="blob_screen_en_dark.png"
-                                        alt="OffloadAI Welcome Screen (Dark)"
+                                        alt="OffloadAI greeting and natural-language photo organization interface in dark mode"
                                         class="absolute inset-0 w-full h-full object-cover z-20 hidden dark:block"
-                                        onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='blob_screen_dark.png';}else{this.style.display='none';}"
                                         >
-                                        
-                                        <div class="absolute top-3.5 inset-x-6 flex justify-between text-[10px] font-semibold opacity-80 z-10">
-                                            <span>9:41</span>
-                                            <span>5G • 100%</span>
-                                        </div>
-                                        <div class="absolute inset-0 flex items-center justify-center px-5 text-center z-10">
-                                            <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-4 text-xs leading-relaxed text-white/90 w-full">
-                                                <div class="text-cyan-400 font-mono text-[10px] uppercase tracking-wider mb-1">Act I • Welcome</div>
-                                                <strong id="blob-fallback-label" class="text-xs block mb-1">blob_screen_en_light.png<br>blob_screen_en_dark.png</strong>
-                                                <span class="text-[11px] text-white/60">Or place base blob_screen_light.png / dark.png in root folder.</span>
-                                            </div>
-                                        </div>
                                         <div class="home-indicator"></div>
                                     </div>
                         </div>
@@ -421,22 +407,9 @@
                                 <img
                                     id="export-img"
                                     src="export_screen_en.png"
-                                    alt="OffloadAI Export Screen"
+                                    alt="OffloadAI exporting original photos directly to an external USB-C SSD"
                                     class="absolute inset-0 w-full h-full object-cover z-20"
-                                    onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='export_screen.png';}else{this.style.display='none';}"
                                     >
-                                    
-                                    <div class="absolute top-3.5 inset-x-6 flex justify-between text-[10px] font-semibold opacity-80 z-10">
-                                        <span>9:41</span>
-                                        <span>5G • 100%</span>
-                                    </div>
-                                    <div class="absolute inset-0 flex items-center justify-center px-5 text-center z-10">
-                                        <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-4 text-xs leading-relaxed text-white/90 w-full">
-                                            <div class="text-amber-400 font-mono text-[10px] uppercase tracking-wider mb-1">Act V • External Drive Offload</div>
-                                            <strong id="export-fallback-label" class="text-sm block mb-1">export_screen.png</strong>
-                                            <span class="text-[11px] text-white/60">Place export_screen.png (or export_screen_tc/yue/sc.png) in root folder.</span>
-                                        </div>
-                                    </div>
                                     <div class="home-indicator"></div>
                             </div>
                         </div>
@@ -448,21 +421,15 @@
             <!-- 4. H2 Sub-headline -->
             <div class="max-w-5xl mx-auto text-center z-10 mb-10 px-2">
                 <p id="i18n-h2" class="text-lg sm:text-xl md:text-2xl text-gray-600 dark:text-[#a1a1a6] font-light leading-relaxed">
-                Map your chaotic photo library into interactive 4D neural fireworks.<br>Export originals losslessly into date-and-place-organized folders on your external drive.<br>Safely reclaim iPhone storage. <span class="text-gray-900 dark:text-white font-medium">100% On-Device. Zero Cloud.</span>
+                Group years of photos into trips and events on your iPhone or iPad, then export the originals directly to a USB-C SSD — preserving EXIF and your timeline.
                 </p>
             </div>
             
-            <!-- 5. App Store Pre-Staged CTA + Loops.so Launch Notification Section -->
+            <!-- 5. App Store Download CTA & Accurate Product/Privacy/Pricing Notes -->
             <div class="max-w-2xl mx-auto text-center z-10 w-full px-2">
-                
-                <!-- ==========================================================
-                🚀 ANTHONY 上架切換開關：
-                收到 Apple 過審通知 (Ready for Sale) 後，移除下方 div 的 "hidden" class，
-                並將 href="https://apps.apple.com/app/idYOUR_APP_ID" 換成正式連結即可！
-                ========================================================== -->
-                <div id="appstore-launch-cta" class="hidden mb-6 flex flex-col items-center">
+                <div id="appstore-launch-cta" class="mb-5 flex flex-col items-center">
                     <a
-                        href="https://apps.apple.com/app/idYOUR_APP_ID"
+                        href="https://apps.apple.com/app/id6837574068"
                         target="_blank"
                         rel="noopener noreferrer"
                         class="inline-flex items-center gap-3 px-7 py-3.5 rounded-2xl bg-black dark:bg-white text-white dark:text-black border border-black/15 dark:border-white/20 shadow-[0_12px_30px_-5px_rgba(0,0,0,0.3)] dark:shadow-[0_0_30px_rgba(255,255,255,0.28)] hover:scale-[1.03] active:scale-95 transition-all duration-200"
@@ -477,41 +444,17 @@
                     </a>
                 </div>
                 
-                <p id="i18n-cta-hint" class="text-xs sm:text-sm md:text-base text-gray-500 dark:text-gray-400 mb-5 font-medium tracking-wide">
-                OffloadAI v1.0 is now in App Store review. Get notified the second it goes live—or request early TestFlight access.
+                <p id="i18n-cta-hint" class="text-sm sm:text-base text-gray-700 dark:text-gray-200 mb-3 font-medium tracking-wide">
+                Export your biggest month free.
                 </p>
-                
-                <!-- Loops.so Form (Keep userGroup=TestFlight_Waitlist for existing automation compatibility) -->
-                <form
-                    id="waitlist-form"
-                    action="https://app.loops.so/api/newsletter-form/cmsobrbw100mu0j23awiezkrv"
-                    method="POST"
-                    class="flex flex-col sm:flex-row gap-3 w-full max-w-md mx-auto relative"
-                    >
-                    <input
-                        id="i18n-email-input"
-                        type="email"
-                        name="email"
-                        placeholder="name@icloud.com"
-                        required
-                        class="flex-1 bg-black/5 dark:bg-white/10 border border-black/10 dark:border-white/20 rounded-full px-6 py-4 text-sm sm:text-base text-black dark:text-white placeholder-gray-500 focus:outline-none focus:border-cyan-500 dark:focus:border-cyan-400 focus:bg-white dark:focus:bg-white/15 transition-all shadow-inner"
-                        >
-                        <button
-                            type="submit"
-                            id="waitlist-submit"
-                            class="px-8 py-4 bg-black dark:bg-white text-white dark:text-black font-semibold text-sm sm:text-base rounded-full hover:scale-[1.03] active:scale-95 transition-all duration-200 shadow-[0_10px_25px_-5px_rgba(0,0,0,0.3)] dark:shadow-[0_0_25px_rgba(255,255,255,0.25)] whitespace-nowrap"
-                            >
-                            Notify Me at Launch
-                        </button>
-                </form>
-                <p id="waitlist-feedback" class="text-xs font-medium text-emerald-500 mt-3 hidden">
-                🎉 You're on the list! We'll notify you the second v1.0 goes live.
+                <p id="i18n-pricing-note" class="text-xs text-gray-500 dark:text-gray-400 mb-3 leading-relaxed">
+                Annual: US$14.99/year • Lifetime founder price: US$39.99 one-time (local App Store pricing applies).
                 </p>
-                <p id="i18n-beta-note" class="text-[11px] text-gray-400 dark:text-gray-500 mt-2.5 tracking-wide">
-                Free to explore • 100% On-Device • Works on all iOS 26 iPhones (Enhanced with Apple Intelligence)
+                <p id="i18n-privacy-note" class="text-[11px] text-gray-500 dark:text-gray-400 mt-2 leading-relaxed max-w-xl mx-auto">
+                On-device processing. The developer collects no data and uses no third-party cloud. If your originals are in iCloud, they may download from your own account. GPS coordinates are sent through MapKit to Apple to look up place names.
                 </p>
                 <p id="i18n-compat-note" class="text-[10.5px] text-gray-400/90 dark:text-gray-500/90 mt-1.5 leading-relaxed max-w-xl mx-auto">
-                Core spatiotemporal clustering &amp; lossless drive export work on all iOS 26+ iPhones. On-device 3B natural-language understanding &amp; travel journals require an Apple Intelligence-enabled device.
+                Core spatiotemporal clustering &amp; USB-C SSD export work on iPhone and iPad running iOS / iPadOS 26.0 or later. On-device natural-language commands &amp; travel journals require an Apple Intelligence-enabled device.
                 </p>
             </div>
             
@@ -520,7 +463,7 @@
         <!-- 6. Footer -->
         <footer class="py-8 px-6 border-t border-black/5 dark:border-white/10 transition-colors">
             <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm text-gray-500 dark:text-gray-400 text-center sm:text-left">
-                <p id="i18n-footer-left" class="sm:whitespace-nowrap">© 2026 OffloadAI. Built by an indie developer. 100% On-Device. Zero Cloud.</p>
+                <p id="i18n-footer-left" class="sm:whitespace-nowrap">© 2026 OffloadAI. Built by an indie developer. On-device processing.</p>
                 <div class="flex items-center justify-center gap-5 sm:gap-6 sm:whitespace-nowrap">
                     <a id="i18n-footer-privacy" href="privacy.html" target="_blank" rel="noopener noreferrer" class="font-medium hover:text-black dark:hover:text-white transition-colors">Privacy Policy</a>
                     <a id="i18n-footer-support" href="support.html" target="_blank" rel="noopener noreferrer" class="font-medium hover:text-black dark:hover:text-white transition-colors">Support</a>
@@ -541,21 +484,17 @@
                     en: {
                         title: "OffloadAI | Stop sorting files. Start reliving memories.",
                         h1: "Stop sorting files.<br>Start reliving memories.",
-                        h2: 'Map your chaotic photo library into interactive 4D neural fireworks.<br><span class="sm:whitespace-nowrap">Export originals losslessly into date-and-place-organized folders on your external drive.</span><br><span class="text-gray-900 dark:text-white font-medium">Safely reclaim iPhone storage.<br class="sm:hidden"> 100% On-Device.<br class="sm:hidden"> Zero Cloud.</span>',
+                        h2: 'Group years of photos into trips and events on your iPhone or iPad, then export the originals directly to a USB-C SSD — preserving EXIF and your timeline.',
                         btnFeb: "👑 Feb '24 (3,602 photos)",
                         btnMay: "🗼 May '24 (2,872 photos)",
                         btnJul: "🏰 Jul '24 (1,395 photos)",
                         btnSep: "⛵ Sep '24 (2,492 photos)",
                         appStoreSub: "Download on the",
-                        ctaHint: "OffloadAI v1.0 is now in App Store review. Get notified the second it goes live—or request early TestFlight access.",
-                        emailPlaceholder: "name@icloud.com",
-                        ctaBtn: "Notify Me at Launch",
-                        ctaJoining: "Joining...",
-                        ctaJoined: "Subscribed ✅",
-                        ctaFeedback: "🎉 You're on the list! We'll notify you the second v1.0 goes live.",
-                        betaNote: "Free to explore • 100% On-Device • Works on all iOS 26 iPhones (Enhanced with Apple Intelligence)",
-                        compatNote: "Core spatiotemporal clustering & lossless drive export work on all iOS 26+ iPhones. On-device 3B natural-language understanding & travel journals require an Apple Intelligence-enabled device.",
-                        footerLeft: "© 2026 OffloadAI. Built by an indie developer. 100% On-Device. Zero Cloud.",
+                        ctaHint: "Export your biggest month free.",
+                        pricingNote: "Annual: US$14.99/year • Lifetime founder price: US$39.99 one-time (actual price follows your local App Store pricing).",
+                        privacyNote: "On-device processing. The developer collects no data and uses no third-party cloud. If your originals are in iCloud, they may download from your own account. GPS coordinates are sent through MapKit to Apple to look up place names.",
+                        compatNote: "Core spatiotemporal clustering & USB-C SSD export work on iPhone and iPad running iOS / iPadOS 26.0 or later. On-device natural-language commands & travel journals require an Apple Intelligence-enabled device.",
+                        footerLeft: "© 2026 OffloadAI. Built by an indie developer. On-device processing.",
                         footerPrivacy: "Privacy Policy",
                         footerSupport: "Support",
                         footerRight: "X",
@@ -564,21 +503,17 @@
                     tc: {
                         title: "OffloadAI | 別再整理檔案。開始重溫回憶。",
                         h1: "別再整理檔案。<br>開始重溫回憶。",
-                        h2: '將混亂圖庫化為互動式 4D 神經元煙花星圖。<br>自動依時間與地點建立分類資料夾，無損匯出至外接硬碟。<br><span class="text-gray-900 dark:text-white font-medium">安全清理原圖釋放 iPhone 空間。<br class="sm:hidden">100% 本機運算。<br class="sm:hidden">零雲端上傳。</span>',
+                        h2: '在 iPhone 或 iPad 上按時間與地點將多年相片分組為旅程與事件，並直接將原檔匯出至 USB-C SSD——完整保留 EXIF 與時間線。',
                         btnFeb: "👑 24年2月 (3,602 張相片)",
                         btnMay: "🗼 24年5月 (2,872 張相片)",
                         btnJul: "🏰 24年7月 (1,395 張相片)",
                         btnSep: "⛵ 24年9月 (2,492 張相片)",
                         appStoreSub: "立即下載於",
-                        ctaHint: "OffloadAI v1.0 已提交 App Store 審核。立即留下 Email，上架第一時間通知你（或搶先取得 TestFlight 體驗）。",
-                        emailPlaceholder: "name@icloud.com",
-                        ctaBtn: "上架通知我",
-                        ctaJoining: "提交中...",
-                        ctaJoined: "已訂閱 ✅",
-                        ctaFeedback: "🎉 成功登記！v1.0 一上架將第一時間寄信通知你。",
-                        betaNote: "免費下載體驗 • 100% 本機運算 • 支援所有升級至 iOS 26 的 iPhone（具備 Apple Intelligence 機型解鎖進階自然語言與遊記生成）",
-                        compatNote: "核心時空聚類與外接硬碟無損匯出支援所有 iOS 26+ iPhone；本機 3B 自然語言理解與動態遊記生成需具備 Apple Intelligence 之機型。",
-                        footerLeft: "© 2026 OffloadAI. 由獨立開發者打造。100% 本機運算，零雲端上傳。",
+                        ctaHint: "免費匯出相片庫中相片最多的一個月。",
+                        pricingNote: "年費：US$14.99／年 • 終身創始價：US$39.99 一次性（實際價格以 App Store 當地定價為準）。",
+                        privacyNote: "裝置端處理，開發者不收集任何資料，亦不使用第三方雲端。如原檔存放於你的 iCloud，可能會由你的帳戶下載。GPS 座標會透過 MapKit 傳送至 Apple 查詢地名。",
+                        compatNote: "核心時空聚類與 USB-C SSD 原檔匯出支援執行 iOS / iPadOS 26.0 或以上的 iPhone 與 iPad；本機自然語言指令與動態遊記生成需配備 Apple Intelligence 之機型。",
+                        footerLeft: "© 2026 OffloadAI. 由獨立開發者打造。裝置端處理。",
                         footerPrivacy: "私隱政策",
                         footerSupport: "技術支援",
                         footerRight: "X",
@@ -587,21 +522,17 @@
                     yue: {
                         title: "OffloadAI | 唔使再執相。開始重溫回憶。",
                         h1: "唔使再執相。<br>開始重溫回憶。",
-                        h2: '將混亂相簿變成互動式 4D 神經元煙花星圖。<br>按時間地點自動分好資料夾，無損過相落外置硬碟。<br>安全清理原圖釋放 iPhone 空間。<span class="text-gray-900 dark:text-white font-medium">100% 本機運算。零雲端上傳。</span>',
+                        h2: '喺 iPhone 或者 iPad 上面按時間同地點將多年相片分組做旅程同事件，再直接將原檔匯出落 USB-C SSD——完整保留 EXIF 同時間線。',
                         btnFeb: "👑 24年2月 (3,602 張相)",
                         btnMay: "🗼 24年5月 (2,872 張相)",
                         btnJul: "🏰 24年7月 (1,395 張相)",
                         btnSep: "⛵ 24年9月 (2,492 張相)",
                         appStoreSub: "即刻下載於",
-                        ctaHint: "OffloadAI v1.0 已經提交 App Store 審核。即刻留低 Email，一上架即刻通知你（或者搶先拎 TestFlight 試玩）。",
-                        emailPlaceholder: "name@icloud.com",
-                        ctaBtn: "一上架通知我",
-                        ctaJoining: "登記緊...",
-                        ctaJoined: "搞掂 ✅",
-                        ctaFeedback: "🎉 已經幫你登記咗！v1.0 一上架即刻通知你。",
-                        betaNote: "免費下載試玩 • 100% 本機運算 • 支援所有升到 iOS 26 嘅 iPhone（有 Apple Intelligence 嘅機型更可解鎖自然語言理解同 AI 遊記）",
-                        compatNote: "核心時空分類同外置硬碟無損過相支援所有 iOS 26+ iPhone；本機 3B 自然語言理解同 AI 遊記生成需配備 Apple Intelligence 嘅機型。",
-                        footerLeft: "© 2026 OffloadAI. 由獨立開發者打造。100% 本機運算，零雲端上傳。",
+                        ctaHint: "免費匯出相片庫入面最多相嗰一個月。",
+                        pricingNote: "年費：US$14.99／年 • 終身創始價：US$39.99 一次性（實際價格以 App Store 當地定價為準）。",
+                        privacyNote: "裝置端處理，開發者唔會收集任何資料，亦唔用第三方雲端。如果原檔放喺你自己嘅 iCloud，可能會由你自己帳戶下載。GPS 座標會經 MapKit 傳俾 Apple 查地名。",
+                        compatNote: "核心時空分類同 USB-C SSD 原檔匯出支援行 iOS / iPadOS 26.0 或以上嘅 iPhone 同 iPad；本機自然語言指令同 AI 遊記生成需配備 Apple Intelligence 嘅機型。",
+                        footerLeft: "© 2026 OffloadAI. 由獨立開發者打造。裝置端處理。",
                         footerPrivacy: "私隱政策",
                         footerSupport: "技術支援",
                         footerRight: "X",
@@ -610,21 +541,17 @@
                     sc: {
                         title: "OffloadAI | 别再整理文件。开始重温回忆。",
                         h1: "别再整理文件。<br>开始重温回忆。",
-                        h2: '将混乱图库化为交互式 4D 神经元烟花星图。<br>自动按时间与地点生成分类文件夹，无损落盘至外置硬盘。<br><span class="text-gray-900 dark:text-white font-medium">安全释放 iPhone 存储空间。<br class="sm:hidden">100% 本机运算。<br class="sm:hidden">零云端上传。</span>',
+                        h2: '在 iPhone 或 iPad 上按时间与地点将多年照片分组为旅程与事件，并直接将原档导出至 USB-C SSD——完整保留 EXIF 与时间线。',
                         btnFeb: "👑 24年2月 (3,602 张照片)",
                         btnMay: "🗼 24年5月 (2,872 张照片)",
                         btnJul: "🏰 24年7月 (1,395 张照片)",
                         btnSep: "⛵ 24年9月 (2,492 张照片)",
                         appStoreSub: "立即下载于",
-                        ctaHint: "OffloadAI v1.0 已提交 App Store 审核。立即留下 Email，上架第一时间通知你（或抢先获取 TestFlight 体验）。",
-                        emailPlaceholder: "name@icloud.com",
-                        ctaBtn: "上架通知我",
-                        ctaJoining: "提交中...",
-                        ctaJoined: "已订阅 ✅",
-                        ctaFeedback: "🎉 成功登记！v1.0 一上架将第一时间发邮件通知你。",
-                        betaNote: "免费下载体验 • 100% 本机运算 • 支持所有升级至 iOS 26 的 iPhone（配备 Apple Intelligence 机型解锁进阶自然语言与游记生成）",
-                        compatNote: "核心时空聚类与外置硬盘无损导出支持所有 iOS 26+ iPhone；本机 3B 自然语言理解与动态游记生成需配备 Apple Intelligence 的机型。",
-                        footerLeft: "© 2026 OffloadAI. 由独立开发者打造。100% 本机运算，零云端上传。",
+                        ctaHint: "免费导出照片库中照片最多的一个月。",
+                        pricingNote: "年费：US$14.99／年 • 终身创始价：US$39.99 一次性（实际价格以 App Store 当地定价为准）。",
+                        privacyNote: "设备端处理，开发者不收集任何数据，亦不使用第三方云端。如原档存放于你的 iCloud，可能会由你的账户下载。GPS 坐标会通过 MapKit 发送至 Apple 查询地名。",
+                        compatNote: "核心时空聚类与 USB-C SSD 原档导出支持运行 iOS / iPadOS 26.0 或以上的 iPhone 与 iPad；本机自然语言指令与动态游记生成需配备 Apple Intelligence 的机型。",
+                        footerLeft: "© 2026 OffloadAI. 由独立开发者打造。设备端处理。",
                         footerPrivacy: "隐私政策",
                         footerSupport: "技术支持",
                         footerRight: "X",
@@ -636,7 +563,6 @@
                 const urlLang = new URLSearchParams(window.location.search).get('lang');
                 const savedLang = localStorage.getItem('app-lang');
                 let currentLang = ['en', 'tc', 'yue', 'sc'].includes(urlLang) ? urlLang : (['en', 'tc', 'yue', 'sc'].includes(savedLang) ? savedLang : 'en');
-                let isFormSubmitted = false;
                 
                 const themeToggleBtn = document.getElementById('theme-toggle');
                 const isDark = () => document.documentElement.classList.contains('dark');
@@ -645,29 +571,15 @@
                     const blobLight = document.getElementById('blob-img-light');
                     const blobDark = document.getElementById('blob-img-dark');
                     const exportImg = document.getElementById('export-img');
-                    const blobLabel = document.getElementById('blob-fallback-label');
-                    const exportLabel = document.getElementById('export-fallback-label');
                     
                     if (blobLight) {
-                        delete blobLight.dataset.fb;
-                        blobLight.style.display = '';
                         blobLight.src = `blob_screen_${currentLang}_light.png`;
                     }
                     if (blobDark) {
-                        delete blobDark.dataset.fb;
-                        blobDark.style.display = '';
                         blobDark.src = `blob_screen_${currentLang}_dark.png`;
                     }
                     if (exportImg) {
-                        delete exportImg.dataset.fb;
-                        exportImg.style.display = '';
                         exportImg.src = `export_screen_${currentLang}.png`;
-                    }
-                    if (blobLabel) {
-                        blobLabel.innerHTML = `blob_screen_${currentLang}_light.png<br>blob_screen_${currentLang}_dark.png`;
-                    }
-                    if (exportLabel) {
-                        exportLabel.textContent = `export_screen_${currentLang}.png`;
                     }
                 }
                 
@@ -683,10 +595,10 @@
                     const appStoreSubEl = document.getElementById('i18n-appstore-sub');
                     if (appStoreSubEl) appStoreSubEl.textContent = copy.appStoreSub;
                     document.getElementById('i18n-cta-hint').textContent = copy.ctaHint;
-                    document.getElementById('i18n-email-input').placeholder = copy.emailPlaceholder;
-                    document.getElementById('waitlist-submit').textContent = isFormSubmitted ? copy.ctaJoined : copy.ctaBtn;
-                    document.getElementById('waitlist-feedback').textContent = copy.ctaFeedback;
-                    document.getElementById('i18n-beta-note').textContent = copy.betaNote;
+                    const pricingNoteEl = document.getElementById('i18n-pricing-note');
+                    if (pricingNoteEl) pricingNoteEl.textContent = copy.pricingNote;
+                    const privacyNoteEl = document.getElementById('i18n-privacy-note');
+                    if (privacyNoteEl) privacyNoteEl.textContent = copy.privacyNote;
                     const compatNoteEl = document.getElementById('i18n-compat-note');
                     if (compatNoteEl && copy.compatNote) compatNoteEl.textContent = copy.compatNote;
                     document.getElementById('i18n-footer-left').textContent = copy.footerLeft;
@@ -1355,34 +1267,6 @@
                 if (typeof ResizeObserver !== 'undefined') {
                     new ResizeObserver(() => handleResize()).observe(stageEl);
                 }
-                
-                // --- E. Loops.so Form Submission ---
-                const waitlistForm = document.getElementById('waitlist-form');
-                const submitBtn = document.getElementById('waitlist-submit');
-                const feedbackEl = document.getElementById('waitlist-feedback');
-                
-                waitlistForm.addEventListener('submit', function(e) {
-                    e.preventDefault();
-                    const copy = PAGE_I18N[currentLang] || PAGE_I18N.en;
-                    const email = waitlistForm.querySelector('input[name="email"]').value;
-                    submitBtn.disabled = true;
-                    submitBtn.textContent = copy.ctaJoining;
-                    
-                    fetch(waitlistForm.action, {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-                        body: 'userGroup=TestFlight_Waitlist&email=' + encodeURIComponent(email)
-                    })
-                    .then(() => {
-                        isFormSubmitted = true;
-                        waitlistForm.reset();
-                        submitBtn.textContent = copy.ctaJoined;
-                        feedbackEl.classList.remove('hidden');
-                    })
-                    .catch(() => {
-                        waitlistForm.submit();
-                    });
-                });
                 
                 // Boot
                 handleResize();
